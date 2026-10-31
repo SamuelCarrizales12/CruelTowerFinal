@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Cruel Tower"
-run/main_scene="uid://b3wdss57u3gxq"
+run/main_scene="uid://3v2eg03buwwq"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SaveLoad="*uid://b2g1yta7vwpkq"
 Pausa="*uid://b4lyqac7av3lb"
 Telemetria="*uid://cwcxjlog3imr7"
+Controles="*uid://cn0xqrhssji0y"
 
 [display]
 
@@ -79,3 +80,4 @@ recargar={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

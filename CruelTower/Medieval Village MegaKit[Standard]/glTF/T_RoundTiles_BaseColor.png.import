@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6pqnsp7voeeu"
 path.s3tc="res://.godot/imported/T_RoundTiles_BaseColor.png-9e67bc193fdb4e52d87a1cbf79955f5f.s3tc.ctex"
+path.etc2="res://.godot/imported/T_RoundTiles_BaseColor.png-9e67bc193fdb4e52d87a1cbf79955f5f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Medieval Village MegaKit[Standard]/glTF/T_RoundTiles_BaseColor.png"
-dest_files=["res://.godot/imported/T_RoundTiles_BaseColor.png-9e67bc193fdb4e52d87a1cbf79955f5f.s3tc.ctex"]
+dest_files=["res://.godot/imported/T_RoundTiles_BaseColor.png-9e67bc193fdb4e52d87a1cbf79955f5f.s3tc.ctex", "res://.godot/imported/T_RoundTiles_BaseColor.png-9e67bc193fdb4e52d87a1cbf79955f5f.etc2.ctex"]
 
 [params]
 

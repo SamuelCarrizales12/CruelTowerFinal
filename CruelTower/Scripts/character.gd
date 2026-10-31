@@ -3,6 +3,15 @@ extends CharacterBody3D
 const SPEED = 2.5
 const SPEED_RUN = 3.5
 const MOUSE_SENSITIVITY = 0.003
+const SENS_TACTIL = 0.005        # radianes por píxel de arrastre
+const VEL_MIRAR_PAD = 600.0      # "píxeles por segundo" con el stick derecho al máximo
+
+# --- Game feel (igual con teclado, gamepad y táctil) ---
+const VELOCIDAD_SALTO = 4.0
+const COYOTE_TIME = 0.12         # segundos para saltar tras dejar el suelo
+const BUFFER_TIME = 0.12         # segundos que se recuerda un botón presionado antes de tiempo
+
+const TOUCH_CONTROLS = preload("res://Scripts/TouchControls.gd")
 
 @onready var pivot: Node3D = $CameraPivot
 @onready var spring_arm = $CameraPivot/SpringArm3D
@@ -32,27 +41,85 @@ var vector_retroceso := Vector3.ZERO
 var coleccionables_obtenidos := []
 var esta_muerto := false
 
+var _coyote := 0.0
+var _buffer_salto := 0.0
+var _buffer_disparo := 0.0
+
 func _ready():
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	Controles.aplicar_modo_mouse()
 	barra_vida.max_value = salud_maxima
 	barra_vida.value = salud_actual
+	
+	# HUD anclado a las esquinas + controles táctiles (solo se muestran si corresponde)
+	_acomodar_hud()
+	Controles.ajustes_cambiados.connect(_acomodar_hud)
+	get_viewport().size_changed.connect(_acomodar_hud)
+	var tactil = TOUCH_CONTROLS.new()
+	tactil.mirar.connect(_on_touch_mirar)
+	add_child(tactil)
 	
 	# --- TELEMETRÍA ---
 	add_to_group("jugador")
 	Telemetria.iniciar_run(self, str(SaveLoad.contents_to_save.get("level_name", "Nivel 1")))
 
+# Con canvas_items + expand el HUD debe anclarse, o se corre en pantallas anchas
+func _acomodar_hud() -> void:
+	var vp := get_viewport().get_visible_rect().size
+	var m := Controles.margenes_seguros(vp)  # izquierda, arriba, derecha, abajo
+	
+	# Texto de interacción: centrado, debajo de la mira
+	texto_interaccion.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
+	texto_interaccion.offset_top += 60.0
+	texto_interaccion.offset_bottom += 60.0
+	
+	if Controles.es_tactil():
+		# Arriba a la izquierda: abajo viven el joystick y los botones
+		barra_vida.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_KEEP_SIZE)
+		barra_vida.position = Vector2(m.x + 24.0, m.y + 24.0)
+		texto_municion.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_KEEP_SIZE)
+		texto_municion.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		texto_municion.size = Vector2(160.0, 32.0)
+		texto_municion.position = Vector2(m.x + 24.0, m.y + 24.0 + barra_vida.size.y + 12.0)
+	else:
+		barra_vida.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_KEEP_SIZE, 30)
+		texto_municion.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		texto_municion.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_KEEP_SIZE, 30)
+
 func _unhandled_input(event):
+	# En modo táctil el sistema inventa movimientos de mouse al tocar: se ignoran
+	if event is InputEventMouseMotion and not Controles.es_tactil():
+		_rotar_camara(event.relative, MOUSE_SENSITIVITY)
+
+func _on_touch_mirar(relativo: Vector2) -> void:
+	_rotar_camara(relativo, SENS_TACTIL)
+
+func _rotar_camara(relativo: Vector2, sensibilidad: float) -> void:
 	if esta_disparando:
 		return
-		
-	if event is InputEventMouseMotion:
-		pivot.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
-		spring_arm.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
-		spring_arm.rotation.x = clamp(spring_arm.rotation.x, deg_to_rad(-75), deg_to_rad(45))
+	pivot.rotate_y(-relativo.x * sensibilidad)
+	spring_arm.rotate_x(-relativo.y * sensibilidad)
+	spring_arm.rotation.x = clamp(spring_arm.rotation.x, deg_to_rad(-75), deg_to_rad(45))
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
+	# Cámara con el stick derecho del gamepad
+	var mirar_pad := Input.get_vector("mirar_izquierda", "mirar_derecha", "mirar_arriba", "mirar_abajo")
+	if mirar_pad != Vector2.ZERO:
+		_rotar_camara(mirar_pad * VEL_MIRAR_PAD * delta, MOUSE_SENSITIVITY)
+
+	# --- Coyote time e input buffering ---
+	if is_on_floor():
+		_coyote = COYOTE_TIME
+	else:
+		_coyote = maxf(_coyote - delta, 0.0)
+	_buffer_salto = maxf(_buffer_salto - delta, 0.0)
+	_buffer_disparo = maxf(_buffer_disparo - delta, 0.0)
+	if Input.is_action_just_pressed("saltar"):
+		_buffer_salto = BUFFER_TIME
+	if Input.is_action_just_pressed("disparar") and tiene_pistola:
+		_buffer_disparo = BUFFER_TIME
 
 	if not esta_disparando:	
 		var velocidad_actual = SPEED
@@ -68,8 +135,16 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, velocidad_actual)
 			velocity.z = move_toward(velocity.z, 0, velocidad_actual)
+		
+		# Salto: vale si se presionó hace poco (buffer) y se estaba en el suelo hace poco (coyote)
+		if _buffer_salto > 0.0 and _coyote > 0.0:
+			velocity.y = VELOCIDAD_SALTO
+			_buffer_salto = 0.0
+			_coyote = 0.0
 	
-		if Input.is_action_just_pressed("disparar") and tiene_pistola and not recargando:
+		# Disparo con buffer: si se pulsó durante el retroceso o la recarga, sale al terminar
+		if _buffer_disparo > 0.0 and tiene_pistola and not recargando:
+			_buffer_disparo = 0.0
 			disparar()
 		
 		if Input.is_action_just_pressed("recargar") and tiene_pistola and not recargando:
@@ -85,6 +160,7 @@ func _physics_process(delta: float) -> void:
 					var distancia = global_position.distance_to(objeto_mirado.global_position)
 					if distancia <= 3.0:
 						objeto_mirado.recoger(self)
+						Controles.vibrar(Controles.VIB_MEDIA)
 			
 		if direction and is_on_floor() and not esta_disparando:
 			tiempo_paso += delta * velocity.length() * 1.5
@@ -121,7 +197,10 @@ func _physics_process(delta: float) -> void:
 				if distancia <= 3.0:
 					mirilla.color = Color(1, 1, 1) 
 					texto_interaccion.visible = true
-					texto_interaccion.text = "Presiona [ E ] para interactuar"
+					if Controles.es_tactil():
+						texto_interaccion.text = "Toca [ E ] para interactuar"
+					else:
+						texto_interaccion.text = "Presiona [ E ] para interactuar"
 				else:
 					mirilla.color = Color(1, 1, 1)
 					texto_interaccion.visible = false
@@ -159,6 +238,7 @@ func disparar():
 		
 	municion_actual -= 1
 	Telemetria.evento("shot", {"ammo": municion_actual})
+	Controles.vibrar(Controles.VIB_CORTA)
 	esta_disparando = true
 	
 	var direccion_retroceso = pivot.transform.basis.z.normalized()
@@ -208,6 +288,7 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3 = Vector3.ZERO, _ata
 	
 	salud_actual -= cantidad
 	barra_vida.value = salud_actual
+	Controles.vibrar(Controles.VIB_LARGA)
 	
 	# --- TELEMETRÍA: quién nos golpeó ---
 	var fuente := "desconocido"
@@ -228,6 +309,7 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3 = Vector3.ZERO, _ata
 
 func curar(cantidad: int):
 	Telemetria.evento("heal", {"amount": cantidad})
+	Controles.vibrar(Controles.VIB_CORTA)
 	salud_actual += cantidad
 	if salud_actual > salud_maxima:
 		salud_actual = salud_maxima
