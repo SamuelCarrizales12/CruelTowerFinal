@@ -208,4 +208,3 @@ func clear_coins() -> void:
 			for child in path.get_children():
 				if child is PathFollow3D:
 					child.queue_free()
-
