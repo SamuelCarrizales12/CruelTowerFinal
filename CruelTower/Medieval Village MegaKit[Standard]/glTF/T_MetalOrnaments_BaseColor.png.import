@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh88wurkimd1y"
 path.s3tc="res://.godot/imported/T_MetalOrnaments_BaseColor.png-176c6491fe0349aa9da9267a0f167a40.s3tc.ctex"
+path.etc2="res://.godot/imported/T_MetalOrnaments_BaseColor.png-176c6491fe0349aa9da9267a0f167a40.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Medieval Village MegaKit[Standard]/glTF/T_MetalOrnaments_BaseColor.png"
-dest_files=["res://.godot/imported/T_MetalOrnaments_BaseColor.png-176c6491fe0349aa9da9267a0f167a40.s3tc.ctex"]
+dest_files=["res://.godot/imported/T_MetalOrnaments_BaseColor.png-176c6491fe0349aa9da9267a0f167a40.s3tc.ctex", "res://.godot/imported/T_MetalOrnaments_BaseColor.png-176c6491fe0349aa9da9267a0f167a40.etc2.ctex"]
 
 [params]
 

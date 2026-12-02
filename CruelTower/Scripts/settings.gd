@@ -5,11 +5,12 @@ signal reanudar_solicitado
 
 const CONFIG_PATH: String = "user://settings.cfg"
 const ESCENA_MENU: String = "uid://3v2eg03buwwq" # Menu_Inicio.tscn
+const PanelControles = preload("res://Scripts/ControlesPanel.gd")
+const RUTA_FILAS: String = "MainMargin/MainVBox/BoardCenter/BoardPanel/BoardMargin/SettingsVBox"
 
 # Pausa.gd pone esto en true ANTES de agregar el menú a la escena
 var es_pausa: bool = false
 
-# La escena nueva usa nombres únicos (%)
 @onready var volume_slider: HSlider = %Volume
 @onready var volume_percent: Label = %VolumePercent
 @onready var mute_checkbox: CheckBox = %Mute
@@ -22,6 +23,7 @@ func _ready() -> void:
 		var fondo := get_node_or_null("BackgroundTexture")
 		if fondo:
 			fondo.visible = false
+	_agregar_fila_controles()
 	_load_settings()
 
 # ESC cierra el menú cuando está en modo pausa
@@ -29,6 +31,40 @@ func _unhandled_input(event: InputEvent) -> void:
 	if es_pausa and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		reanudar_solicitado.emit()
+
+# --- CONTROLES TÁCTILES ---
+
+func _agregar_fila_controles() -> void:
+	var vbox := get_node_or_null(RUTA_FILAS)
+	if vbox == null:
+		return
+	var fila := HBoxContainer.new()
+	fila.alignment = BoxContainer.ALIGNMENT_CENTER
+	fila.add_theme_constant_override("separation", 16)
+	
+	var etiqueta := Label.new()
+	etiqueta.text = "CONTROLES"
+	etiqueta.custom_minimum_size = Vector2(130, 0)
+	var referencia := get_node_or_null(RUTA_FILAS + "/RowResolution/LabelResolution") as Label
+	if referencia:
+		etiqueta.label_settings = referencia.label_settings # mismo estilo que las demás filas
+	fila.add_child(etiqueta)
+	
+	var boton := Button.new()
+	boton.text = "Ajustar controles táctiles"
+	boton.custom_minimum_size = Vector2(0, 40)
+	boton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	boton.pressed.connect(_abrir_panel_controles)
+	fila.add_child(boton)
+	
+	vbox.add_child(fila)
+
+func _abrir_panel_controles() -> void:
+	if has_node("PanelControles"):
+		return
+	var panel: Control = PanelControles.new()
+	panel.name = "PanelControles"
+	add_child(panel)
 
 # --- AUDIO ---
 
@@ -79,8 +115,8 @@ func _load_settings() -> void:
 	AudioServer.set_bus_mute(0, saved_mute)
 	
 	resolutions_option.select(saved_res)
-	# Solo cambia el tamaño de ventana si hay una resolución guardada
-	if err == OK:
+	# En móvil la resolución la manda la pantalla, no se cambia el tamaño de ventana
+	if err == OK and not (OS.has_feature("android") or OS.has_feature("ios")):
 		_on_resolutions_item_selected(saved_res)
 
 func _on_return_pressed() -> void:

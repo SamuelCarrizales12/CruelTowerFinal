@@ -61,7 +61,7 @@ func _cerrar_pausa() -> void:
 	if capa != null:
 		capa.queue_free()
 		capa = null
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		Controles.aplicar_modo_mouse()
 
 # --- BOTONES DE SALIDA (se muestran debajo del menú de pausa) ---
 
