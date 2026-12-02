@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5vy6kd18nn5s"
 path.s3tc="res://.godot/imported/PlayerUpBase.png-8366da8241b1571ceaf2c83cdea5eb5c.s3tc.ctex"
-path.etc2="res://.godot/imported/PlayerUpBase.png-8366da8241b1571ceaf2c83cdea5eb5c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Recursos/PlayerUpBase.png"
-dest_files=["res://.godot/imported/PlayerUpBase.png-8366da8241b1571ceaf2c83cdea5eb5c.s3tc.ctex", "res://.godot/imported/PlayerUpBase.png-8366da8241b1571ceaf2c83cdea5eb5c.etc2.ctex"]
+dest_files=["res://.godot/imported/PlayerUpBase.png-8366da8241b1571ceaf2c83cdea5eb5c.s3tc.ctex"]
 
 [params]
 

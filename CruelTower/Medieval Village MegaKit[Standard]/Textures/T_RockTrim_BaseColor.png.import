@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://g77o7gr7wp8d"
 path.s3tc="res://.godot/imported/T_RockTrim_BaseColor.png-e8653785d2a5bedb3221b0e94c9fc0af.s3tc.ctex"
-path.etc2="res://.godot/imported/T_RockTrim_BaseColor.png-e8653785d2a5bedb3221b0e94c9fc0af.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Medieval Village MegaKit[Standard]/Textures/T_RockTrim_BaseColor.png"
-dest_files=["res://.godot/imported/T_RockTrim_BaseColor.png-e8653785d2a5bedb3221b0e94c9fc0af.s3tc.ctex", "res://.godot/imported/T_RockTrim_BaseColor.png-e8653785d2a5bedb3221b0e94c9fc0af.etc2.ctex"]
+dest_files=["res://.godot/imported/T_RockTrim_BaseColor.png-e8653785d2a5bedb3221b0e94c9fc0af.s3tc.ctex"]
 
 [params]
 

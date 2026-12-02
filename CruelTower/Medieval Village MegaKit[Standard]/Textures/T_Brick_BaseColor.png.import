@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://birwnkh2utxyv"
 path.s3tc="res://.godot/imported/T_Brick_BaseColor.png-cec14e63f90972e4da44223a8b08e6aa.s3tc.ctex"
-path.etc2="res://.godot/imported/T_Brick_BaseColor.png-cec14e63f90972e4da44223a8b08e6aa.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Medieval Village MegaKit[Standard]/Textures/T_Brick_BaseColor.png"
-dest_files=["res://.godot/imported/T_Brick_BaseColor.png-cec14e63f90972e4da44223a8b08e6aa.s3tc.ctex", "res://.godot/imported/T_Brick_BaseColor.png-cec14e63f90972e4da44223a8b08e6aa.etc2.ctex"]
+dest_files=["res://.godot/imported/T_Brick_BaseColor.png-cec14e63f90972e4da44223a8b08e6aa.s3tc.ctex"]
 
 [params]
 

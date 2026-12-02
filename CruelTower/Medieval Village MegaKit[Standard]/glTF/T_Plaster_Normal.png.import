@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://oau4mthh7bbx"
 path.s3tc="res://.godot/imported/T_Plaster_Normal.png-2aba03e1cadee2ad1ac62ace65ede7c6.s3tc.ctex"
-path.etc2="res://.godot/imported/T_Plaster_Normal.png-2aba03e1cadee2ad1ac62ace65ede7c6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Medieval Village MegaKit[Standard]/glTF/T_Plaster_Normal.png"
-dest_files=["res://.godot/imported/T_Plaster_Normal.png-2aba03e1cadee2ad1ac62ace65ede7c6.s3tc.ctex", "res://.godot/imported/T_Plaster_Normal.png-2aba03e1cadee2ad1ac62ace65ede7c6.etc2.ctex"]
+dest_files=["res://.godot/imported/T_Plaster_Normal.png-2aba03e1cadee2ad1ac62ace65ede7c6.s3tc.ctex"]
 
 [params]
 
