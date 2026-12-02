@@ -442,7 +442,7 @@ mesh = SubResource("ArrayMesh_1a2ml")
 
 [node name="CameraPivot" type="Node3D" parent="blockbench_export/Waist/Head2" unique_id=1435040215]
 physics_interpolation_mode = 2
-transform = Transform3D(0.23404343, -2.7803917e-09, 0.163879, -0.02280755, 0.28293377, 0.032572553, -0.16228415, -0.03976375, 0.23176573, 0.1723919, -1.5413097, -0.18904151)
+transform = Transform3D(0.23404342, -3.4875187e-09, 0.16387902, -0.02280755, 0.2829338, 0.032572556, -0.16228417, -0.039763752, 0.23176573, -0.032341123, -1.5820025, -0.47858503)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="blockbench_export/Waist/Head2/CameraPivot" unique_id=1249475222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6, 5)
