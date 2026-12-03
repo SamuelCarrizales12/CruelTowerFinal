@@ -21,6 +21,7 @@ SaveLoad="*uid://b2g1yta7vwpkq"
 Pausa="*uid://b4lyqac7av3lb"
 Telemetria="*uid://cwcxjlog3imr7"
 Controles="*uid://cn0xqrhssji0y"
+EstadoNivel="*res://Scripts/EstadoNivel.gd"
 
 [display]
 

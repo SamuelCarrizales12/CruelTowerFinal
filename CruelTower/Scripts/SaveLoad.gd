@@ -148,6 +148,8 @@ func guardar_partida_actual() -> void:
 	if has_node("/root/Telemetria"):
 		jugado += get_node("/root/Telemetria").t_run
 	contents_to_save["play_time"] = _segundos_a_texto(jugado)
+	if has_node("/root/EstadoNivel"):
+		contents_to_save["progress_bar_value"] = get_node("/root/EstadoNivel").obtener_porcentaje_progreso()
 	save_game(current_slot)
 	print("Partida guardada en la ranura %d (%s)" % [current_slot, contents_to_save["play_time"]])
 

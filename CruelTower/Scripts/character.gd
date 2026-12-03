@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal jugador_murio(causa: String)
+
 const SPEED = 2.5
 const SPEED_RUN = 3.5
 const MOUSE_SENSITIVITY = 0.003
@@ -28,6 +30,7 @@ var cabeza_bloqueada := false
 var tiempo_paso := 0.0
 
 var tiene_pistola := false
+var arma_actual := 0 # 0 = ninguna, 1 = Arma 1, 2 = Arma 2
 @onready var texto_interaccion = $CanvasLayer/Label
 @onready var texto_municion = $CanvasLayer/TextoMunicion
 @onready var barra_vida = $CanvasLayer/BarraVida
@@ -70,7 +73,7 @@ func _ready():
 # Con canvas_items + expand el HUD debe anclarse, o se corre en pantallas anchas
 func _acomodar_hud() -> void:
 	var vp := get_viewport().get_visible_rect().size
-	var m := Controles.margenes_seguros(vp)  # izquierda, arriba, derecha, abajo
+	var m: Vector4 = Controles.margenes_seguros(vp)  # izquierda, arriba, derecha, abajo
 	
 	# Texto de interacción: centrado, debajo de la mira
 	texto_interaccion.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
@@ -329,6 +332,14 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3 = Vector3.ZERO, _ata
 		print("¡ESTÁS MUERTO!")
 		esta_muerto = true
 		Telemetria.muerte(fuente)
+		jugador_murio.emit(fuente)
+		if has_node("/root/EstadoNivel"):
+			EstadoNivel.registrar_muerte_jugador(fuente)
+
+func obtener_tipo_arma_actual() -> int:
+	if arma_actual > 0:
+		return arma_actual
+	return 1 if tiene_pistola else 0
 
 func curar(cantidad: int):
 	Telemetria.evento("heal", {"amount": cantidad})

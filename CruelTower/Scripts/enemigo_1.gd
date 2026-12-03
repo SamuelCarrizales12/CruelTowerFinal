@@ -36,6 +36,7 @@ var cooldown_rebote := 0.0
 
 func _ready():
 	add_to_group(nombre_manada)
+	add_to_group("enemigos")
 	$CyberRadio.play()
 
 func alertar(quien_disparo: Node3D):
@@ -157,7 +158,11 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3, atacante: Node3D):
 	aturdido = false
 
 func morir():
+	if muerto:
+		return
 	muerto = true
+	if has_node("/root/EstadoNivel"):
+		EstadoNivel.registrar_enemigo_muerto(str(get_instance_id()), false, nombre_manada)
 	Telemetria.evento("enemy_kill", {"enemy": nombre_manada}, global_position)
 	aturdido = true
 	$CollisionShape3D.set_deferred("disabled", true)

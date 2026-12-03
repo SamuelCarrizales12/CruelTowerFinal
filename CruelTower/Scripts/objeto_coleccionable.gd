@@ -8,6 +8,7 @@ extends StaticBody3D
 var _ya_recogido := false
 
 func _ready():
+	add_to_group("coleccionables")
 	if imagen_objeto != null:
 		sprite.texture = imagen_objeto
 
@@ -25,6 +26,8 @@ func recoger(jugador: Node3D):
 	
 	Telemetria.evento("collectible", {"name": nombre_objeto})
 	jugador.coleccionables_obtenidos.append(nombre_objeto)
+	if has_node("/root/EstadoNivel"):
+		EstadoNivel.registrar_coleccionable("%s#%d" % [nombre_objeto, get_instance_id()], "N1")
 	
 	print("¡Has encontrado: ", nombre_objeto, "!")
 	print("Tu mochila ahora tiene: ", jugador.coleccionables_obtenidos)
