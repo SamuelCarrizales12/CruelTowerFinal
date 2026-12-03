@@ -120,7 +120,7 @@ shape = SubResource("BoxShape3D_ms6xa")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="Node3D4" parent="." unique_id=1507181400 instance=ExtResource("11_f6jjw")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 83, 0, -55.138)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 83, 0, -56)
 
 [node name="Floor_Brick2" parent="." unique_id=1226270280 instance=ExtResource("12_1dwpp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 33, 0, -54)
