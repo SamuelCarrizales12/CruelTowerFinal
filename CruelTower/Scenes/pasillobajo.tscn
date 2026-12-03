@@ -1,0 +1,2191 @@
+[gd_scene format=4 uid="uid://bq8dx3f2t0m57"]
+
+[ext_resource type="Texture2D" uid="uid://dxj67nntemofs" path="res://Medieval Village MegaKit[Standard]/glTF/T_Brick_BaseColor.png" id="1_c6tnb"]
+[ext_resource type="Texture2D" uid="uid://cqot7edram5iq" path="res://Medieval Village MegaKit[Standard]/glTF/T_Brick_Roughness.png" id="2_27c3p"]
+[ext_resource type="Texture2D" uid="uid://yypmj3nokp60" path="res://Medieval Village MegaKit[Standard]/glTF/T_Brick_Normal.png" id="3_unx52"]
+[ext_resource type="Texture2D" uid="uid://hljgi07cv1s8" path="res://Medieval Village MegaKit[Standard]/glTF/T_RockTrim_BaseColor.png" id="4_abpfi"]
+[ext_resource type="Texture2D" uid="uid://b8wk10v5n3q7g" path="res://Medieval Village MegaKit[Standard]/glTF/T_RockTrim_ORM.png" id="5_k5e4r"]
+[ext_resource type="Texture2D" uid="uid://bvdsqnfkn6uti" path="res://Medieval Village MegaKit[Standard]/glTF/T_RockTrim_Normal.png" id="6_fkunn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmg6m"]
+resource_name = "MI_Brick"
+cull_mode = 2
+albedo_texture = ExtResource("1_c6tnb")
+metallic_texture = ExtResource("2_27c3p")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_27c3p")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_unx52")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_unx52"]
+_surfaces = [{
+"aabb": AABB(-1, -0.010000384, -1, 2, 0.020000376, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "MI_Brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("////////AAAAAP//AAAAAP////8AAAAAAAD/////AAAAAAAA//8AAP//AgAAAAAAAAAAAAAAAAD//wIA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5vguf"]
+resource_name = "Floor_Brick_Plane_004"
+_surfaces = [{
+"aabb": AABB(-1, -0.010000384, -1, 2, 0.020000376, 2),
+"attribute_data": PackedByteArray("/////wAAAAD//wAAAAD//wAA/////wAAAAAAAP////8="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_mmg6m"),
+"name": "MI_Brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////////78AAP//AAD/v/////8AAP+/AAD//////78AAAAA////P///AgAAAP8/AAAAAAAA/z///wIA////P////3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_unx52")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_sjhvw"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_nv5ci"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_myiyl"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_khaib"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7k6rt"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4wln7"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_dwesx"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_drlrb"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_slqh5"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3cxg"]
+resource_name = "MI_RockTrim"
+cull_mode = 2
+albedo_texture = ExtResource("4_abpfi")
+metallic = 1.0
+metallic_texture = ExtResource("5_k5e4r")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("5_k5e4r")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("6_fkunn")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_qb15h"]
+_surfaces = [{
+"aabb": AABB(-1.0000001, 2.7015695e-08, 0, 2.0000002, 0.13401799, 0.7),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEABAADAAEAAAAFAAQABAAFAAMAAAAGAAUABgADAAUABgAAAAcABgAIAAMACQAAAAIACQAHAAAAAwAJAAIACQAGAAcACQADAAgACQAIAAYA"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("/////wAAAAAAAP//rvgAAAAA//8AAAAAAAB95P//AAD/////rvgAAP//feT//wAA//8AAP//AAD//wAAAAAAAAAAAAD//wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_e214d"]
+resource_name = "Prop_ExteriorBorder_Straight1_Cube_025"
+_surfaces = [{
+"aabb": AABB(-1.0000001, 2.7015695e-08, 0, 2.0000002, 0.13401799, 0.7),
+"attribute_data": PackedByteArray("l4AaVp0AjIGdABpWl4CMgZ0A1IKXgNSCRwCWgTaB55VHAOeVNoGWgeYs6pSVgRmFlYHqlOYsr4MjgK+DRwCWgTaBP1Y2gZaBRwA/VuYs6pSVga+DlYHqlOYsGYVYLq+Dl4C7lZ0A1IKXgNSCnQC7lQ=="),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAEAAEAAwAFAAQABgAHAAgABgAJAAcACgALAAwACwAKAA0ACwANAA4ADwAQABEADwASABAAEwAUABUAFAATABYAFAAWABcAGAAZABoAGAAbABkA"),
+"material": SubResource("StandardMaterial3D_o3cxg"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("/////wAA/78AAP//rvhIswAA//8AAP+//////674SLMAAH3k//+Spv//feT//5KmAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAAAAAAD/vwAAfeT///+/AAAAAP///78AAP//AAD/vwAA//+u+P+/AAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAA////v/////8AAP+///8AAAAA/7///33k////v/////+u+P+///8AAP//AIAAAH3k//8AgP//feT//wCAAAAAAP//AID///9/////f////3////9/////f////3////9/////f////3////9/uH9w//h/8f//f///sH9h//9//v8AAP9/AAD/fwAA/38AAP9/Zn9MAOx/CQD/fwAAgX8+AP9/AAD/f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_qb15h")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5a4f1"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cex7e"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uaa0o"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b444h"]
+resource_name = "MI_RockTrim"
+cull_mode = 2
+albedo_texture = ExtResource("4_abpfi")
+metallic = 1.0
+metallic_texture = ExtResource("5_k5e4r")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("5_k5e4r")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("6_fkunn")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2dw3t"]
+_surfaces = [{
+"aabb": AABB(-0.7, 2.7015695e-08, -7.683411e-09, 0.7000001, 0.13401799, 0.7),
+"format": 34896613377,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAwAAAAIAAAAEAAEAAAAFAAQABAAGAAEABAAFAAYAAwABAAYAAwAHAAAAAAAIAAUACAAGAAUACAAAAAcACQADAAYACAAJAAYACQAKAAMACgAJAAgABwADAAoACgAIAAcA"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 11,
+"vertex_data": PackedByteArray("/////wAAAABQB///rvgAAFAH//8AAAAAAAB95AAAAAD/////rvgAAP//feT//wAAAAB95P//AAD//wAAAAAAAP//AAD//wAAAAAAAP//AAAAAAAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gd2qg"]
+resource_name = "Prop_ExteriorBorder_Corner_Cube_001"
+_surfaces = [{
+"aabb": AABB(-0.7, 2.7015695e-08, -7.683411e-09, 0.7000001, 0.13401799, 0.7),
+"attribute_data": PackedByteArray("x4IaVv3GjIH9xhpWx4KMgTaBloFBPLiTQTyWgTaB55VBPOeVF4LqlCHIVYMXguSCIcjqlEE8loE2gT9WNoGWgUE8P1YSPOqUlYGvg5WB6pQSPBmFQz2vg5eAjIGHPNSChzyMgZeA1IKXgLuVhzzUgpeA1IKHPLuVIchVgxeCe4EXguSCIch7gQ=="),
+"format": 34896613399,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABQAEAAcABQAHAAgACQAKAAsACQAMAAoADQAOAA8ADQAQAA4AEQASABMAEgARABQAEgAUABUAFgAXABgAFgAZABcAGgAbABwAGgAdABsAHgAfACAAHgAhAB8A"),
+"material": SubResource("StandardMaterial3D_b444h"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 34,
+"vertex_data": PackedByteArray("/////wAAAABQB///rvj9BVAH//8AAPgI/////674AAD//wAAAAD//wAAfeQAAP//AAAAAAAA////////AAD//1AH//8AAP//AAAAAP//GwAAAH3kAAAAAAAAfeT//x4AAAAAAAAAAAAAAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v///AAD///+//////wAA/7///wAAAAD/v///feT///+//////674/7//////rvhIswAAfeT//3CzUAf//674sbb//33k//+Spv//AAD//wCAAAB95P//AID//33k//8AgAAAAAD//wCAAAB95AAAwRpQB///rvhqKQAAfeT///UnUAf//wAA+yL/f/+/5HeDtKp2VLv/f+61////f////3////9/////f////3/g/w7A/P8AwN3/EMD/P/9/AAD/fwAA/38AAP9/AAD/f2Z/TADsfwkA/38AAIF/PgD/fwAA////f43qg6R+8JSb////f/9/////f////3////9////m5fQyd98tKhzjlCnV3eou")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2dw3t")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jxsrl"]
+data = PackedVector3Array(0, 0.134, 0, -0.68, 0.134, 0.68, -0.68, 0.134, 0, 0, 0.134, 0, 0, 0.134, 0.68, -0.68, 0.134, 0.68, 0, 0, 0, -0.7, 0.1196, 0, -0.7, 0, 0, -0.7, 0.1196, 0, 0, 0, 0, 0, 0.134, 0, -0.7, 0.1196, 0, 0, 0.134, 0, -0.68, 0.134, 0, -0.7, 0, 0.7, -0.7, 0.1196, 0, -0.7, 0.1196, 0.7, -0.7, 0, 0.7, -0.7, 0, 0, -0.7, 0.1196, 0, -0.7, 0, 0, 0, 0, 0.7, 0, 0, 0, -0.7, 0, 0, -0.7, 0, 0.7, 0, 0, 0.7, 0, 0, 0.7, 0, 0.134, 0, 0, 0, 0, 0, 0.134, 0, 0, 0, 0.7, 0, 0.1196, 0.7, 0, 0.134, 0, 0, 0.1196, 0.7, 0, 0.134, 0.68, 0, 0.134, 0.68, -0.7, 0.1196, 0.7, -0.68, 0.134, 0.68, 0, 0.134, 0.68, 0, 0.1196, 0.7, -0.7, 0.1196, 0.7, 0, 0, 0.7, -0.7, 0.1196, 0.7, 0, 0.1196, 0.7, 0, 0, 0.7, -0.7, 0, 0.7, -0.7, 0.1196, 0.7, -0.7, 0.1196, 0, -0.68, 0.134, 0.68, -0.7, 0.1196, 0.7, -0.7, 0.1196, 0, -0.68, 0.134, 0, -0.68, 0.134, 0.68)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_f7iho"]
+data = PackedVector3Array(0, 0.134, 0, -0.68, 0.134, 0.68, -0.68, 0.134, 0, 0, 0.134, 0, 0, 0.134, 0.68, -0.68, 0.134, 0.68, 0, 0, 0, -0.7, 0.1196, 0, -0.7, 0, 0, -0.7, 0.1196, 0, 0, 0, 0, 0, 0.134, 0, -0.7, 0.1196, 0, 0, 0.134, 0, -0.68, 0.134, 0, -0.7, 0, 0.7, -0.7, 0.1196, 0, -0.7, 0.1196, 0.7, -0.7, 0, 0.7, -0.7, 0, 0, -0.7, 0.1196, 0, -0.7, 0, 0, 0, 0, 0.7, 0, 0, 0, -0.7, 0, 0, -0.7, 0, 0.7, 0, 0, 0.7, 0, 0, 0.7, 0, 0.134, 0, 0, 0, 0, 0, 0.134, 0, 0, 0, 0.7, 0, 0.1196, 0.7, 0, 0.134, 0, 0, 0.1196, 0.7, 0, 0.134, 0.68, 0, 0.134, 0.68, -0.7, 0.1196, 0.7, -0.68, 0.134, 0.68, 0, 0.134, 0.68, 0, 0.1196, 0.7, -0.7, 0.1196, 0.7, 0, 0, 0.7, -0.7, 0.1196, 0.7, 0, 0.1196, 0.7, 0, 0, 0.7, -0.7, 0, 0.7, -0.7, 0.1196, 0.7, -0.7, 0.1196, 0, -0.68, 0.134, 0.68, -0.7, 0.1196, 0.7, -0.7, 0.1196, 0, -0.68, 0.134, 0, -0.68, 0.134, 0.68)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6cuup"]
+_surfaces = [{
+"aabb": AABB(-1, -0.010000384, -1, 2, 0.020000376, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "MI_Brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("////////AAAAAP//AAAAAP////8AAAAAAAD/////AAAAAAAA//8AAP//AgAAAAAAAAAAAAAAAAD//wIA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_27c3p"]
+resource_name = "Floor_Brick_Plane_004"
+_surfaces = [{
+"aabb": AABB(-1, -0.010000384, -1, 2, 0.020000376, 2),
+"attribute_data": PackedByteArray("/////wAAAAD//wAAAAD//wAA/////wAAAAAAAP////8="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_mmg6m"),
+"name": "MI_Brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////////78AAP//AAD/v/////8AAP+/AAD//////78AAAAA////P///AgAAAP8/AAAAAAAA/z///wIA////P////3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_6cuup")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_unx52"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_abpfi"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_k5e4r"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fkunn"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6cuup"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_e214d"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5a4f1"]
+_surfaces = [{
+"aabb": AABB(-1.0000001, 2.7015695e-08, 0, 2.0000002, 0.13401799, 0.7),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEABAADAAEAAAAFAAQABAAFAAMAAAAGAAUABgADAAUABgAAAAcABgAIAAMACQAAAAIACQAHAAAAAwAJAAIACQAGAAcACQADAAgACQAIAAYA"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("/////wAAAAAAAP//rvgAAAAA//8AAAAAAAB95P//AAD/////rvgAAP//feT//wAA//8AAP//AAD//wAAAAAAAAAAAAD//wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_cex7e"]
+resource_name = "Prop_ExteriorBorder_Straight1_Cube_025"
+_surfaces = [{
+"aabb": AABB(-1.0000001, 2.7015695e-08, 0, 2.0000002, 0.13401799, 0.7),
+"attribute_data": PackedByteArray("l4AaVp0AjIGdABpWl4CMgZ0A1IKXgNSCRwCWgTaB55VHAOeVNoGWgeYs6pSVgRmFlYHqlOYsr4MjgK+DRwCWgTaBP1Y2gZaBRwA/VuYs6pSVga+DlYHqlOYsGYVYLq+Dl4C7lZ0A1IKXgNSCnQC7lQ=="),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAEAAEAAwAFAAQABgAHAAgABgAJAAcACgALAAwACwAKAA0ACwANAA4ADwAQABEADwASABAAEwAUABUAFAATABYAFAAWABcAGAAZABoAGAAbABkA"),
+"material": SubResource("StandardMaterial3D_o3cxg"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("/////wAA/78AAP//rvhIswAA//8AAP+//////674SLMAAH3k//+Spv//feT//5KmAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAAAAAAD/vwAAfeT///+/AAAAAP///78AAP//AAD/vwAA//+u+P+/AAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAA////v/////8AAP+///8AAAAA/7///33k////v/////+u+P+///8AAP//AIAAAH3k//8AgP//feT//wCAAAAAAP//AID///9/////f////3////9/////f////3////9/////f////3////9/uH9w//h/8f//f///sH9h//9//v8AAP9/AAD/fwAA/38AAP9/Zn9MAOx/CQD/fwAAgX8+AP9/AAD/f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_5a4f1")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_du68s"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1a1vt"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8q80u"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kg62e"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_c6tnb"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_27c3p"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ywg40"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ei75t"]
+_surfaces = [{
+"aabb": AABB(-1, -0.010000384, -1, 2, 0.020000376, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "MI_Brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("////////AAAAAP//AAAAAP////8AAAAAAAD/////AAAAAAAA//8AAP//AgAAAAAAAAAAAAAAAAD//wIA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_abpfi"]
+resource_name = "Floor_Brick_Plane_004"
+_surfaces = [{
+"aabb": AABB(-1, -0.010000384, -1, 2, 0.020000376, 2),
+"attribute_data": PackedByteArray("/////wAAAAD//wAAAAD//wAA/////wAAAAAAAP////8="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_mmg6m"),
+"name": "MI_Brick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////////78AAP//AAD/v/////8AAP+/AAD//////78AAAAA////P///AgAAAP8/AAAAAAAA/z///wIA////P////3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ei75t")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_dyg16"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_nhc6j"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lecki"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_acqrk"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ed6ay"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_13c82"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_hlnbk"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_33tr6"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6fol3"]
+data = PackedVector3Array(1, 0.01, 1, -1, 0.01, -1, 1, 0.01, -1, 1, 0.01, 1, -1, 0.01, 1, -1, 0.01, -1, -1, -0.01, 1, 1, -0.01, -1, -1, -0.01, -1, -1, -0.01, 1, 1, -0.01, 1, 1, -0.01, -1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ywg40"]
+_surfaces = [{
+"aabb": AABB(-1.0000001, 2.7015695e-08, 0, 2.0000002, 0.13401799, 0.7),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEABAADAAEAAAAFAAQABAAFAAMAAAAGAAUABgADAAUABgAAAAcABgAIAAMACQAAAAIACQAHAAAAAwAJAAIACQAGAAcACQADAAgACQAIAAYA"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("/////wAAAAAAAP//rvgAAAAA//8AAAAAAAB95P//AAD/////rvgAAP//feT//wAA//8AAP//AAD//wAAAAAAAAAAAAD//wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7edvd"]
+resource_name = "Prop_ExteriorBorder_Straight1_Cube_025"
+_surfaces = [{
+"aabb": AABB(-1.0000001, 2.7015695e-08, 0, 2.0000002, 0.13401799, 0.7),
+"attribute_data": PackedByteArray("l4AaVp0AjIGdABpWl4CMgZ0A1IKXgNSCRwCWgTaB55VHAOeVNoGWgeYs6pSVgRmFlYHqlOYsr4MjgK+DRwCWgTaBP1Y2gZaBRwA/VuYs6pSVga+DlYHqlOYsGYVYLq+Dl4C7lZ0A1IKXgNSCnQC7lQ=="),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAEAAEAAwAFAAQABgAHAAgABgAJAAcACgALAAwACwAKAA0ACwANAA4ADwAQABEADwASABAAEwAUABUAFAATABYAFAAWABcAGAAZABoAGAAbABkA"),
+"material": SubResource("StandardMaterial3D_o3cxg"),
+"name": "MI_RockTrim",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("/////wAA/78AAP//rvhIswAA//8AAP+//////674SLMAAH3k//+Spv//feT//5KmAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAAAAAAD/vwAAfeT///+/AAAAAP///78AAP//AAD/vwAA//+u+P+/AAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAA////v/////8AAP+///8AAAAA/7///33k////v/////+u+P+///8AAP//AIAAAH3k//8AgP//feT//wCAAAAAAP//AID///9/////f////3////9/////f////3////9/////f////3////9/uH9w//h/8f//f///sH9h//9//v8AAP9/AAD/fwAA/38AAP9/Zn9MAOx/CQD/fwAAgX8+AP9/AAD/f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ywg40")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_oqnos"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lmrk5"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_q4c0y"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8hfpq"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_72oyn"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tpyh7"]
+data = PackedVector3Array(1, 0.134, 0, -1, 0.134, 0.68, -1, 0.134, 0, 1, 0.134, 0, 1, 0.134, 0.68, -1, 0.134, 0.68, 1, 0.134, 0.68, -1, 0.1196, 0.7, -1, 0.134, 0.68, 1, 0.134, 0.68, 1, 0.1196, 0.7, -1, 0.1196, 0.7, -1, 0, 0, 1, 0.134, 0, -1, 0.134, 0, -1, 0, 0, 1, 0, 0, 1, 0.134, 0, -1, 0, 0, -1, 0.1196, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7, -1, 0, 0, -1, 0.134, 0, -1, 0.1196, 0.7, -1, 0.134, 0, -1, 0.134, 0.68, -1, 0, 0, 1, 0, 0.7, 1, 0, 0, -1, 0, 0, -1, 0, 0.7, 1, 0, 0.7, 1, 0, 0.7, 1, 0.134, 0, 1, 0, 0, 1, 0.134, 0, 1, 0, 0.7, 1, 0.1196, 0.7, 1, 0.134, 0, 1, 0.1196, 0.7, 1, 0.134, 0.68, 1, 0, 0.7, -1, 0.1196, 0.7, 1, 0.1196, 0.7, 1, 0, 0.7, -1, 0, 0.7, -1, 0.1196, 0.7)
+
+[node name="Node3D" type="Node3D" unique_id=1893910950]
+
+[node name="Floor_Brick2" type="Node3D" parent="." unique_id=270634119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2" unique_id=1017861426]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick" unique_id=132150860]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1204503998]
+shape = SubResource("ConcavePolygonShape3D_sjhvw")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick2" unique_id=797634500]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick3" unique_id=446030828]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1797122723]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1471665382]
+shape = SubResource("ConcavePolygonShape3D_nv5ci")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick2/Floor_Brick3" unique_id=649662543]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=39943034]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=915263397]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=191803517]
+shape = SubResource("ConcavePolygonShape3D_myiyl")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick2" unique_id=1029926064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick2" unique_id=1450994825]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=1508397717]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1256225244]
+shape = SubResource("ConcavePolygonShape3D_khaib")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick2/Floor_Brick2" unique_id=1911513673]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=277904914]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1818746124]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1116514345]
+shape = SubResource("ConcavePolygonShape3D_7k6rt")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1494342053]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=411683587]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=993747316]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1892512376]
+shape = SubResource("ConcavePolygonShape3D_4wln7")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick2/Floor_Brick2" unique_id=93844185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2" unique_id=537299974]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=1020056087]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1713228754]
+shape = SubResource("ConcavePolygonShape3D_dwesx")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2" unique_id=512625251]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=826544743]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=868827437]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1784932607]
+shape = SubResource("ConcavePolygonShape3D_drlrb")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=638354176]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=821574757]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=2027054807]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=31714771]
+shape = SubResource("ConcavePolygonShape3D_slqh5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick2" unique_id=1503764243]
+transform = Transform3D(-0.009468998, 0, -0.9999552, 0, 1, 0, 0.9999552, 0, -0.009468998, 5, 0, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12" unique_id=350577864]
+mesh = SubResource("ArrayMesh_e214d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=99788124]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1848973553]
+shape = SubResource("ConcavePolygonShape3D_5a4f1")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12" unique_id=69776754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1286221141]
+mesh = SubResource("ArrayMesh_e214d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1308861411]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=379701146]
+shape = SubResource("ConcavePolygonShape3D_cex7e")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1838310434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=503774818]
+mesh = SubResource("ArrayMesh_e214d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1538771447]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1697323194]
+shape = SubResource("ConcavePolygonShape3D_uaa0o")
+
+[node name="Prop_ExteriorBorder_Corner2" type="Node3D" parent="Floor_Brick2" unique_id=753462728]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0.01, 5)
+
+[node name="Prop_ExteriorBorder_Corner" type="MeshInstance3D" parent="Floor_Brick2/Prop_ExteriorBorder_Corner2" unique_id=2099031326]
+mesh = SubResource("ArrayMesh_gd2qg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner" unique_id=1512742994]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner/StaticBody3D" unique_id=740916899]
+shape = SubResource("ConcavePolygonShape3D_jxsrl")
+
+[node name="Prop_ExteriorBorder_Corner2" type="Node3D" parent="Floor_Brick2/Prop_ExteriorBorder_Corner2" unique_id=1851427164]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.01, 6)
+
+[node name="Prop_ExteriorBorder_Corner" type="MeshInstance3D" parent="Floor_Brick2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner2" unique_id=2014339237]
+mesh = SubResource("ArrayMesh_gd2qg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner" unique_id=315628393]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner/StaticBody3D" unique_id=1237103144]
+shape = SubResource("ConcavePolygonShape3D_f7iho")
+
+[node name="Floor_Brick4" type="Node3D" parent="." unique_id=1352540623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -48)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4" unique_id=237811519]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick" unique_id=2029580418]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=374521005]
+shape = SubResource("ConcavePolygonShape3D_sjhvw")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4" unique_id=647630437]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick3" unique_id=2028272280]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=629730452]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=2049521773]
+shape = SubResource("ConcavePolygonShape3D_nv5ci")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4/Floor_Brick3" unique_id=2104645836]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=773075651]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=725596958]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1710271285]
+shape = SubResource("ConcavePolygonShape3D_myiyl")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick4" unique_id=1865794179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick2" unique_id=1957772241]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick" unique_id=802490634]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=416621483]
+shape = SubResource("ConcavePolygonShape3D_khaib")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick2" unique_id=1837068011]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=996002915]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=351083564]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1378645196]
+shape = SubResource("ConcavePolygonShape3D_7k6rt")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=2114321119]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=430818004]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1618450690]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=2021276351]
+shape = SubResource("ConcavePolygonShape3D_4wln7")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick4/Floor_Brick2" unique_id=1227266568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1965682358]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=1045800447]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1111705246]
+shape = SubResource("ConcavePolygonShape3D_dwesx")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=2112096875]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1437048676]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=848419401]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1069708826]
+shape = SubResource("ConcavePolygonShape3D_drlrb")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1254294163]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1362304433]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=498636914]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1849519622]
+shape = SubResource("ConcavePolygonShape3D_slqh5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4" unique_id=1596680420]
+transform = Transform3D(-0.009468998, 0, -0.9999552, 0, 1, 0, 0.9999552, 0, -0.009468998, 5, 0, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12" unique_id=1931434830]
+mesh = SubResource("ArrayMesh_e214d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=187961514]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1034835640]
+shape = SubResource("ConcavePolygonShape3D_5a4f1")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12" unique_id=1269336275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1852126862]
+mesh = SubResource("ArrayMesh_e214d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=209488006]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=91822851]
+shape = SubResource("ConcavePolygonShape3D_cex7e")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=72162946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1160853875]
+mesh = SubResource("ArrayMesh_e214d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=997971023]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1915987556]
+shape = SubResource("ConcavePolygonShape3D_uaa0o")
+
+[node name="Prop_ExteriorBorder_Corner2" type="Node3D" parent="Floor_Brick4" unique_id=117633035]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0.01, 5)
+
+[node name="Prop_ExteriorBorder_Corner" type="MeshInstance3D" parent="Floor_Brick4/Prop_ExteriorBorder_Corner2" unique_id=2144397976]
+mesh = SubResource("ArrayMesh_gd2qg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner" unique_id=174453395]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner/StaticBody3D" unique_id=1319092622]
+shape = SubResource("ConcavePolygonShape3D_jxsrl")
+
+[node name="Prop_ExteriorBorder_Corner2" type="Node3D" parent="Floor_Brick4/Prop_ExteriorBorder_Corner2" unique_id=164766923]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.01, 6)
+
+[node name="Prop_ExteriorBorder_Corner" type="MeshInstance3D" parent="Floor_Brick4/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner2" unique_id=349391158]
+mesh = SubResource("ArrayMesh_gd2qg")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner" unique_id=1222299520]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner2/Prop_ExteriorBorder_Corner/StaticBody3D" unique_id=264548757]
+shape = SubResource("ConcavePolygonShape3D_f7iho")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4" unique_id=1781474229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4" unique_id=1575758966]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick" unique_id=1484169373]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=993760401]
+shape = SubResource("ConcavePolygonShape3D_unx52")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick4" unique_id=1540327911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=1987211431]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=1343182182]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=322600317]
+shape = SubResource("ConcavePolygonShape3D_abpfi")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=552383836]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=1790070790]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1003623349]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=410592981]
+shape = SubResource("ConcavePolygonShape3D_k5e4r")
+
+[node name="Floor_Brick5" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=1484781747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.1920929e-07)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5" unique_id=311649824]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick" unique_id=804093576]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick/StaticBody3D" unique_id=1747931223]
+shape = SubResource("ConcavePolygonShape3D_fkunn")
+
+[node name="Floor_Brick6" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5" unique_id=2127534898]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -1.9999999)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=2067076185]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick" unique_id=945195062]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick/StaticBody3D" unique_id=1709176064]
+shape = SubResource("ConcavePolygonShape3D_6cuup")
+
+[node name="Floor_Brick7" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1153150240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999999, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick7" unique_id=1271404507]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick7/Floor_Brick" unique_id=47673002]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick7/Floor_Brick/StaticBody3D" unique_id=355377890]
+shape = SubResource("ConcavePolygonShape3D_e214d")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1154242588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1920929e-07, 0, -5)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight12" unique_id=238739847]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=95938325]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=159758062]
+shape = SubResource("ConcavePolygonShape3D_du68s")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1590184219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999999, 0, -5)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight13" unique_id=594061274]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=52386577]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1060439910]
+shape = SubResource("ConcavePolygonShape3D_1a1vt")
+
+[node name="Prop_ExteriorBorder_Straight14" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1615108787]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.1920929e-07, 0, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight14" unique_id=1386315662]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight14/Prop_ExteriorBorder_Straight1" unique_id=2109097697]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight14/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1461720765]
+shape = SubResource("ConcavePolygonShape3D_8q80u")
+
+[node name="Prop_ExteriorBorder_Straight15" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=942143110]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.9999999, 0, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15" unique_id=1422173601]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Prop_ExteriorBorder_Straight1" unique_id=247692134]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1406265894]
+shape = SubResource("ConcavePolygonShape3D_kg62e")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4/Floor_Brick4" unique_id=34690132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=893739369]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick" unique_id=585701542]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=854046553]
+shape = SubResource("ConcavePolygonShape3D_unx52")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1894748802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=847160233]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=524249126]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=938452327]
+shape = SubResource("ConcavePolygonShape3D_abpfi")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=1008828432]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=1111757384]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1251290550]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=896067478]
+shape = SubResource("ConcavePolygonShape3D_k5e4r")
+
+[node name="Floor_Brick5" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=1847652777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.1920929e-07)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5" unique_id=1470735381]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick" unique_id=644823133]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick/StaticBody3D" unique_id=1046338501]
+shape = SubResource("ConcavePolygonShape3D_fkunn")
+
+[node name="Floor_Brick6" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5" unique_id=939725665]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -1.9999999)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=202467728]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick" unique_id=590784502]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick/StaticBody3D" unique_id=769124559]
+shape = SubResource("ConcavePolygonShape3D_6cuup")
+
+[node name="Floor_Brick7" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=833552091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999999, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick7" unique_id=1523326149]
+mesh = SubResource("ArrayMesh_27c3p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick7/Floor_Brick" unique_id=1717161003]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Floor_Brick7/Floor_Brick/StaticBody3D" unique_id=1086019386]
+shape = SubResource("ConcavePolygonShape3D_e214d")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1941120988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1920929e-07, 0, -5)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight12" unique_id=765339209]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=791774479]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=827106983]
+shape = SubResource("ConcavePolygonShape3D_du68s")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1196510986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999999, 0, -5)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight13" unique_id=1575613497]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=1285322127]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1138132346]
+shape = SubResource("ConcavePolygonShape3D_1a1vt")
+
+[node name="Prop_ExteriorBorder_Straight14" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1186866676]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.1920929e-07, 0, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight14" unique_id=916087757]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight14/Prop_ExteriorBorder_Straight1" unique_id=458662038]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight14/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1214786650]
+shape = SubResource("ConcavePolygonShape3D_8q80u")
+
+[node name="Prop_ExteriorBorder_Straight15" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6" unique_id=1059008523]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.9999999, 0, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15" unique_id=1057273363]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Prop_ExteriorBorder_Straight1" unique_id=2086134030]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1921435742]
+shape = SubResource("ConcavePolygonShape3D_kg62e")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15" unique_id=910737849]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4, 0, 1)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3" unique_id=615168003]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick" unique_id=1416014071]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=702318835]
+shape = SubResource("ConcavePolygonShape3D_c6tnb")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3" unique_id=1316047625]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3" unique_id=1473182550]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick" unique_id=2045913811]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1840351909]
+shape = SubResource("ConcavePolygonShape3D_27c3p")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3" unique_id=639457419]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3" unique_id=1989521604]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Floor_Brick" unique_id=471115268]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1733042297]
+shape = SubResource("ConcavePolygonShape3D_ywg40")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3" unique_id=294456406]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 5)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12" unique_id=1425417088]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=2003389558]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1062483334]
+shape = SubResource("ConcavePolygonShape3D_du68s")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12" unique_id=706658147]
+transform = Transform3D(-0.9999999, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.9999999, 0, 0, 6)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1529384034]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1054709235]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=323209920]
+shape = SubResource("ConcavePolygonShape3D_du68s")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3" unique_id=1220414596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4" unique_id=356619023]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=420503874]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=263726731]
+shape = SubResource("ConcavePolygonShape3D_c6tnb")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4" unique_id=1590948320]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3" unique_id=303612517]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=1531135973]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=172401701]
+shape = SubResource("ConcavePolygonShape3D_27c3p")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3" unique_id=643665731]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3" unique_id=1857863278]
+mesh = SubResource("ArrayMesh_5vguf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Floor_Brick" unique_id=1078457376]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1187714797]
+shape = SubResource("ConcavePolygonShape3D_ywg40")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3" unique_id=699781557]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 5)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12" unique_id=867094139]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=204898086]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1273112675]
+shape = SubResource("ConcavePolygonShape3D_du68s")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12" unique_id=1457532912]
+transform = Transform3D(-0.9999999, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.9999999, 0, 0, 6)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1748626651]
+mesh = SubResource("ArrayMesh_cex7e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=707030104]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick5/Floor_Brick6/Prop_ExteriorBorder_Straight15/Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick3/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1246207841]
+shape = SubResource("ConcavePolygonShape3D_du68s")
+
+[node name="Floor_Brick3" type="Node3D" parent="." unique_id=408478378]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3" unique_id=140471688]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick" unique_id=708741406]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1333531189]
+shape = SubResource("ConcavePolygonShape3D_dyg16")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3" unique_id=1886540577]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick3" unique_id=1398316953]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick3/Floor_Brick" unique_id=268324131]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=106919879]
+shape = SubResource("ConcavePolygonShape3D_nhc6j")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick3" unique_id=58546356]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick3/Floor_Brick4" unique_id=1446565848]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=972236666]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1758579858]
+shape = SubResource("ConcavePolygonShape3D_lecki")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3" unique_id=1177524263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2" unique_id=681566518]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick" unique_id=1466342516]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1671121785]
+shape = SubResource("ConcavePolygonShape3D_acqrk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick2" unique_id=778806334]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick3" unique_id=684244837]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1274661479]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1287386543]
+shape = SubResource("ConcavePolygonShape3D_ed6ay")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick3" unique_id=1708976686]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1592986139]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1017331735]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1018048920]
+shape = SubResource("ConcavePolygonShape3D_13c82")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick2" unique_id=1060377072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2" unique_id=849794811]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=1570319353]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=122851336]
+shape = SubResource("ConcavePolygonShape3D_hlnbk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2" unique_id=1718439878]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1118455341]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=647152409]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=761428428]
+shape = SubResource("ConcavePolygonShape3D_33tr6")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=982143802]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1351802294]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=2052968560]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1211913483]
+shape = SubResource("ConcavePolygonShape3D_6fol3")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=66407041]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.01, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=687030765]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=700036994]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=673172924]
+shape = SubResource("ConcavePolygonShape3D_oqnos")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=1520768245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=89709252]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=808825512]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1138463140]
+shape = SubResource("ConcavePolygonShape3D_lmrk5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=710261919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=987729835]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1249699137]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1274324311]
+shape = SubResource("ConcavePolygonShape3D_q4c0y")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1926963952]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4, 0.02, -4.9999995)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=1951465568]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=2062946471]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1936535270]
+shape = SubResource("ConcavePolygonShape3D_8hfpq")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=1680159756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=734802833]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1619880032]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1359397523]
+shape = SubResource("ConcavePolygonShape3D_72oyn")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1547215813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1958303079]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=909418783]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=362539216]
+shape = SubResource("ConcavePolygonShape3D_tpyh7")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3" unique_id=622226167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4" unique_id=1547108046]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1822366995]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1108012819]
+shape = SubResource("ConcavePolygonShape3D_dyg16")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4" unique_id=103248730]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick3" unique_id=843121806]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=701922262]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1783449523]
+shape = SubResource("ConcavePolygonShape3D_nhc6j")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick3" unique_id=1027290472]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=1897598302]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=602405668]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=125930952]
+shape = SubResource("ConcavePolygonShape3D_lecki")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4" unique_id=415121020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2" unique_id=982573121]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick" unique_id=211903471]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1736674411]
+shape = SubResource("ConcavePolygonShape3D_acqrk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2" unique_id=376206583]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=962991826]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=474922832]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1037763887]
+shape = SubResource("ConcavePolygonShape3D_ed6ay")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=935914435]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=288975326]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=747480090]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=79125998]
+shape = SubResource("ConcavePolygonShape3D_13c82")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2" unique_id=1396387084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1640600995]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=104861479]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1752847201]
+shape = SubResource("ConcavePolygonShape3D_hlnbk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=966826634]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1700521991]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1855173277]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=796632401]
+shape = SubResource("ConcavePolygonShape3D_33tr6")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=167582183]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=666644228]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=530897100]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=587155689]
+shape = SubResource("ConcavePolygonShape3D_6fol3")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=232641064]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.01, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=611578939]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=2104175627]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=730734672]
+shape = SubResource("ConcavePolygonShape3D_oqnos")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=1308192013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=134836344]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=600577710]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1258183727]
+shape = SubResource("ConcavePolygonShape3D_lmrk5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=351948429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=317990200]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1267286255]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1050796129]
+shape = SubResource("ConcavePolygonShape3D_q4c0y")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=42730236]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4, 0.02, -4.9999995)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=584542085]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=1854341785]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=462764798]
+shape = SubResource("ConcavePolygonShape3D_8hfpq")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=620790636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1745707732]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=2019599691]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1969337983]
+shape = SubResource("ConcavePolygonShape3D_72oyn")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=277268179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=676531197]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=847739129]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1157372803]
+shape = SubResource("ConcavePolygonShape3D_tpyh7")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4" unique_id=1340427450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4" unique_id=517624726]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick" unique_id=1157973112]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=300243523]
+shape = SubResource("ConcavePolygonShape3D_dyg16")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4" unique_id=274791213]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=2132699612]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=67420580]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1813638743]
+shape = SubResource("ConcavePolygonShape3D_nhc6j")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=65460281]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=569678638]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1675745457]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=400148505]
+shape = SubResource("ConcavePolygonShape3D_lecki")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4" unique_id=694853795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=727936941]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick" unique_id=992391545]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1684101131]
+shape = SubResource("ConcavePolygonShape3D_acqrk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=636805824]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=1176931103]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=797723259]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1850605124]
+shape = SubResource("ConcavePolygonShape3D_ed6ay")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=838059463]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=146749402]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=2012314775]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=15808183]
+shape = SubResource("ConcavePolygonShape3D_13c82")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1071835213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=34867263]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=736958746]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1410154392]
+shape = SubResource("ConcavePolygonShape3D_hlnbk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=192070797]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=679877115]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=394082951]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1193048867]
+shape = SubResource("ConcavePolygonShape3D_33tr6")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=2144978435]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1379404039]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=226765496]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=763356961]
+shape = SubResource("ConcavePolygonShape3D_6fol3")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=400467978]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.01, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=1219810254]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1620445658]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=711470371]
+shape = SubResource("ConcavePolygonShape3D_oqnos")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=62323847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=2056608613]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1342253078]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=612315252]
+shape = SubResource("ConcavePolygonShape3D_lmrk5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1898521903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1584161205]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1808116452]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=858939772]
+shape = SubResource("ConcavePolygonShape3D_q4c0y")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1471572967]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4, 0.02, -4.9999995)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=1509722047]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=2098244205]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=2053201574]
+shape = SubResource("ConcavePolygonShape3D_8hfpq")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=2097956420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1628677471]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1236251179]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=474117500]
+shape = SubResource("ConcavePolygonShape3D_72oyn")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=769502497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=66093853]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=272244414]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=222487698]
+shape = SubResource("ConcavePolygonShape3D_tpyh7")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4" unique_id=1158582836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=586744500]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick" unique_id=1533637954]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=2015985596]
+shape = SubResource("ConcavePolygonShape3D_dyg16")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=573082533]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=382863101]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=721519684]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=171886478]
+shape = SubResource("ConcavePolygonShape3D_nhc6j")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=121724357]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=674579007]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=612496907]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1432361609]
+shape = SubResource("ConcavePolygonShape3D_lecki")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1947000820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1807486524]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick" unique_id=922634927]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=546855145]
+shape = SubResource("ConcavePolygonShape3D_acqrk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=611354883]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=1852150792]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=49657305]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=482399497]
+shape = SubResource("ConcavePolygonShape3D_ed6ay")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=166228444]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=2117865391]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=53693819]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=59229827]
+shape = SubResource("ConcavePolygonShape3D_13c82")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=184920924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=191586095]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=2139386828]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1271317908]
+shape = SubResource("ConcavePolygonShape3D_hlnbk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=578460841]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=676871533]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1044811346]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1953151471]
+shape = SubResource("ConcavePolygonShape3D_33tr6")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1552475159]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1240831075]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=578838754]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=770572258]
+shape = SubResource("ConcavePolygonShape3D_6fol3")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=102382749]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.01, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=1737306412]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1056211337]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=639648851]
+shape = SubResource("ConcavePolygonShape3D_oqnos")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=1046323370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=504690320]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1386315030]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=311930302]
+shape = SubResource("ConcavePolygonShape3D_lmrk5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=472999414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1969920866]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=130852489]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=630106056]
+shape = SubResource("ConcavePolygonShape3D_q4c0y")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1928159079]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4, 0.02, -4.9999995)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=747909729]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=1283733654]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1081891788]
+shape = SubResource("ConcavePolygonShape3D_8hfpq")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=1878259872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1538552060]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=2058436495]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=922702503]
+shape = SubResource("ConcavePolygonShape3D_72oyn")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1559317093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1893915090]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=182520395]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=625937135]
+shape = SubResource("ConcavePolygonShape3D_tpyh7")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1045741459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1939597935]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick" unique_id=879733262]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1411255333]
+shape = SubResource("ConcavePolygonShape3D_dyg16")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=2107017911]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=1937048545]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=496765351]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=6210394]
+shape = SubResource("ConcavePolygonShape3D_nhc6j")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=1134430648]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=834584828]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1191357211]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=400409302]
+shape = SubResource("ConcavePolygonShape3D_lecki")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=480411254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1495956944]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick" unique_id=361051612]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=892749933]
+shape = SubResource("ConcavePolygonShape3D_acqrk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1911092368]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=501270863]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1534352909]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1327772009]
+shape = SubResource("ConcavePolygonShape3D_ed6ay")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=1615754785]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=176912971]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=2126622696]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1911782142]
+shape = SubResource("ConcavePolygonShape3D_13c82")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=934277230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1295229390]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=624022378]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1650198590]
+shape = SubResource("ConcavePolygonShape3D_hlnbk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1310180261]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1244822927]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1794947073]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1089403688]
+shape = SubResource("ConcavePolygonShape3D_33tr6")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1000730372]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1073492604]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1110174713]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=420198868]
+shape = SubResource("ConcavePolygonShape3D_6fol3")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1997358497]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.01, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=1711934696]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1367997382]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=2077755948]
+shape = SubResource("ConcavePolygonShape3D_oqnos")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=2009241919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1312774214]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1280486030]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1126306430]
+shape = SubResource("ConcavePolygonShape3D_lmrk5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1252779807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1612893862]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1489515093]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=829665116]
+shape = SubResource("ConcavePolygonShape3D_q4c0y")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1964393904]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4, 0.02, -4.9999995)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=1811803782]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=1138056287]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1149270233]
+shape = SubResource("ConcavePolygonShape3D_8hfpq")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=688642326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=551363916]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1732235917]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1162213697]
+shape = SubResource("ConcavePolygonShape3D_72oyn")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1824745182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1832813407]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=634583882]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=906142839]
+shape = SubResource("ConcavePolygonShape3D_tpyh7")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=913375593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1625811236]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick" unique_id=513648550]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1263668760]
+shape = SubResource("ConcavePolygonShape3D_dyg16")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=695014623]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=116261969]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=1547169543]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1228579844]
+shape = SubResource("ConcavePolygonShape3D_nhc6j")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=721456033]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=895117860]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1128119727]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=926180189]
+shape = SubResource("ConcavePolygonShape3D_lecki")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=470597448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1084255616]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick" unique_id=1851348164]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=2038483131]
+shape = SubResource("ConcavePolygonShape3D_acqrk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=574283811]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=499973465]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=785408654]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1713346275]
+shape = SubResource("ConcavePolygonShape3D_ed6ay")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=786718646]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1349190764]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=2018870449]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=726470977]
+shape = SubResource("ConcavePolygonShape3D_13c82")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1394400463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1370031395]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=886884924]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=57260766]
+shape = SubResource("ConcavePolygonShape3D_hlnbk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1374618707]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1444207884]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1339914583]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=2137830183]
+shape = SubResource("ConcavePolygonShape3D_33tr6")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=79139517]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=1565997948]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=98406776]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=963834124]
+shape = SubResource("ConcavePolygonShape3D_6fol3")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=250227498]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.01, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=428899797]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=934768053]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1640029548]
+shape = SubResource("ConcavePolygonShape3D_oqnos")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=2047283371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=548801184]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1376436894]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=450516737]
+shape = SubResource("ConcavePolygonShape3D_lmrk5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1550344711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1237703122]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1233953922]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1870829441]
+shape = SubResource("ConcavePolygonShape3D_q4c0y")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1885720383]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4, 0.02, -4.9999995)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=148272237]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=915011999]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1255336377]
+shape = SubResource("ConcavePolygonShape3D_8hfpq")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=1578656834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=112209818]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1871769205]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1445113290]
+shape = SubResource("ConcavePolygonShape3D_72oyn")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1119808166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1667060065]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1151880657]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1513685661]
+shape = SubResource("ConcavePolygonShape3D_tpyh7")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1640208137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=826911604]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick" unique_id=960155027]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1354505700]
+shape = SubResource("ConcavePolygonShape3D_dyg16")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1632832524]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=807355414]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick" unique_id=236681212]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=72656288]
+shape = SubResource("ConcavePolygonShape3D_nhc6j")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3" unique_id=970304993]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4" unique_id=668071262]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1020063812]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=751687152]
+shape = SubResource("ConcavePolygonShape3D_lecki")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4" unique_id=1460351546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1383319045]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick" unique_id=1589328689]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=1503153261]
+shape = SubResource("ConcavePolygonShape3D_acqrk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=1437447406]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=788004546]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=1691161145]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=1373524569]
+shape = SubResource("ConcavePolygonShape3D_ed6ay")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3" unique_id=1625879429]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=2012772245]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1938130312]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1118205299]
+shape = SubResource("ConcavePolygonShape3D_13c82")
+
+[node name="Floor_Brick2" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2" unique_id=611314437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1185125042]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick" unique_id=1918702095]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick/StaticBody3D" unique_id=478318621]
+shape = SubResource("ConcavePolygonShape3D_hlnbk")
+
+[node name="Floor_Brick3" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2" unique_id=1164143731]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=1138128362]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick" unique_id=886698267]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick/StaticBody3D" unique_id=69834566]
+shape = SubResource("ConcavePolygonShape3D_33tr6")
+
+[node name="Floor_Brick4" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3" unique_id=416383590]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7484555e-07, 0, -2)
+
+[node name="Floor_Brick" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4" unique_id=942553374]
+mesh = SubResource("ArrayMesh_abpfi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick" unique_id=1022006157]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=1899540648]
+shape = SubResource("ConcavePolygonShape3D_6fol3")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=480335736]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.01, 1)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=529510460]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=2107850239]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1723383725]
+shape = SubResource("ConcavePolygonShape3D_oqnos")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12" unique_id=1725200785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1831559081]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=803432845]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=724766706]
+shape = SubResource("ConcavePolygonShape3D_lmrk5")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1980016463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1069591239]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1123884524]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=433035263]
+shape = SubResource("ConcavePolygonShape3D_q4c0y")
+
+[node name="Prop_ExteriorBorder_Straight13" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D" unique_id=2065857634]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -4, 0.02, -4.9999995)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=1168346190]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1" unique_id=430114428]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=661155956]
+shape = SubResource("ConcavePolygonShape3D_8hfpq")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13" unique_id=355101984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=90909595]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=643798692]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=1241635292]
+shape = SubResource("ConcavePolygonShape3D_72oyn")
+
+[node name="Prop_ExteriorBorder_Straight12" type="Node3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12" unique_id=1451025917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.01, 0)
+
+[node name="Prop_ExteriorBorder_Straight1" type="MeshInstance3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12" unique_id=1483779885]
+mesh = SubResource("ArrayMesh_7edvd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1" unique_id=1109010480]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Brick3/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick4/Floor_Brick2/Floor_Brick2/Floor_Brick3/Floor_Brick4/Floor_Brick/StaticBody3D/Prop_ExteriorBorder_Straight13/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight12/Prop_ExteriorBorder_Straight1/StaticBody3D" unique_id=2125225234]
+shape = SubResource("ConcavePolygonShape3D_tpyh7")
