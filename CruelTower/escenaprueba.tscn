@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cubwlmat42i0e" path="res://Scenes/open.tscn" id="11_f6jjw"]
 [ext_resource type="PackedScene" uid="uid://pnpvgp1yctij" path="res://Scenes/pasillo1.tscn" id="12_1dwpp"]
 [ext_resource type="PackedScene" uid="uid://bq8dx3f2t0m57" path="res://Scenes/pasillobajo.tscn" id="13_x5wr3"]
+[ext_resource type="PackedScene" uid="uid://b8r7id5r5kdkw" path="res://Scenes/Final.tscn" id="14_wb7m7"]
 
 [sub_resource type="Environment" id="Environment_0kfr3"]
 ssao_radius = 0.48
@@ -127,5 +128,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 33, 
 
 [node name="Node3D5" parent="." unique_id=1893910950 instance=ExtResource("13_x5wr3")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 33, 0, 18)
+
+[node name="Node3D6" parent="." unique_id=1622466557 instance=ExtResource("14_wb7m7")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 115, 0, 26)
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
