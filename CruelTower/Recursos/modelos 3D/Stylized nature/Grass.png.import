@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctmylwk6e4xyu"
 path.s3tc="res://.godot/imported/Grass.png-ee1cf2d6e30f82992085396871019b71.s3tc.ctex"
+path.etc2="res://.godot/imported/Grass.png-ee1cf2d6e30f82992085396871019b71.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Recursos/modelos 3D/Stylized nature/Grass.png"
-dest_files=["res://.godot/imported/Grass.png-ee1cf2d6e30f82992085396871019b71.s3tc.ctex"]
+dest_files=["res://.godot/imported/Grass.png-ee1cf2d6e30f82992085396871019b71.s3tc.ctex", "res://.godot/imported/Grass.png-ee1cf2d6e30f82992085396871019b71.etc2.ctex"]
 
 [params]
 

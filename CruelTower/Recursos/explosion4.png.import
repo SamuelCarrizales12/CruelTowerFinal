@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dba4aeublam6m"
 path.s3tc="res://.godot/imported/explosion4.png-9e323ebea84725e58679ec4c5a18d8b5.s3tc.ctex"
+path.etc2="res://.godot/imported/explosion4.png-9e323ebea84725e58679ec4c5a18d8b5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Recursos/explosion4.png"
-dest_files=["res://.godot/imported/explosion4.png-9e323ebea84725e58679ec4c5a18d8b5.s3tc.ctex"]
+dest_files=["res://.godot/imported/explosion4.png-9e323ebea84725e58679ec4c5a18d8b5.s3tc.ctex", "res://.godot/imported/explosion4.png-9e323ebea84725e58679ec4c5a18d8b5.etc2.ctex"]
 
 [params]
 

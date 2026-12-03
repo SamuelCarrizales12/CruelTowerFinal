@@ -13,18 +13,21 @@ const BUFFER_TIME = 0.12         # segundos que se recuerda un botón presionado
 
 const TOUCH_CONTROLS = preload("res://Scripts/TouchControls.gd")
 
-@onready var pivot: Node3D = $CameraPivot
-@onready var spring_arm = $CameraPivot/SpringArm3D
-@onready var raycast = $CameraPivot/SpringArm3D/Camera3D/RayCast3D
-@onready var camara = $CameraPivot/SpringArm3D/Camera3D
+@onready var cabeza: Node3D = $blockbench_export/Waist/Head2
+@onready var pivot: Node3D = $blockbench_export/Waist/Head2/CameraPivot
+@onready var spring_arm: SpringArm3D = $blockbench_export/Waist/Head2/CameraPivot/SpringArm3D
+@onready var camara: Camera3D = $blockbench_export/Waist/Head2/CameraPivot/SpringArm3D/Camera3D
+@onready var raycast: RayCast3D = $blockbench_export/Waist/Head2/CameraPivot/SpringArm3D/Camera3D/RayCast3D
 @onready var mirilla = $CanvasLayer/ColorRect
+@onready var mensaje_recarga: Label = get_node_or_null("CanvasLayer/MensajeRecarga")
 
 const FOV_NORMAL = 75.0
 const FOV_APUNTADO = 40.0
-var esta_disparando = false
-var tiempo_paso = 0.0
+var esta_disparando := false
+var cabeza_bloqueada := false
+var tiempo_paso := 0.0
 
-var tiene_pistola = false
+var tiene_pistola := false
 @onready var texto_interaccion = $CanvasLayer/Label
 @onready var texto_municion = $CanvasLayer/TextoMunicion
 @onready var barra_vida = $CanvasLayer/BarraVida
@@ -49,6 +52,8 @@ func _ready():
 	Controles.aplicar_modo_mouse()
 	barra_vida.max_value = salud_maxima
 	barra_vida.value = salud_actual
+	if mensaje_recarga != null:
+		mensaje_recarga.visible = false
 	
 	# HUD anclado a las esquinas + controles táctiles (solo se muestran si corresponde)
 	_acomodar_hud()
@@ -94,11 +99,11 @@ func _on_touch_mirar(relativo: Vector2) -> void:
 	_rotar_camara(relativo, SENS_TACTIL)
 
 func _rotar_camara(relativo: Vector2, sensibilidad: float) -> void:
-	if esta_disparando:
+	if esta_muerto or cabeza_bloqueada:
 		return
-	pivot.rotate_y(-relativo.x * sensibilidad)
-	spring_arm.rotate_x(-relativo.y * sensibilidad)
-	spring_arm.rotation.x = clamp(spring_arm.rotation.x, deg_to_rad(-75), deg_to_rad(45))
+	rotate_y(-relativo.x * sensibilidad)
+	cabeza.rotate_x(-relativo.y * sensibilidad)
+	cabeza.rotation.x = clamp(cabeza.rotation.x, deg_to_rad(-75), deg_to_rad(45))
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -121,13 +126,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("disparar") and tiene_pistola:
 		_buffer_disparo = BUFFER_TIME
 
-	if not esta_disparando:	
+	if not esta_muerto:
 		var velocidad_actual = SPEED
 		if Input.is_action_pressed("correr") and not Input.is_action_pressed("apuntar"):
 			velocidad_actual = SPEED_RUN
 			
 		var input_dir := Input.get_vector("mover_izquierda", "mover_derecha", "mover_adelante", "mover_atras")
-		var direction := (pivot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
 		if direction:
 			velocity.x = direction.x * velocidad_actual
@@ -142,8 +147,8 @@ func _physics_process(delta: float) -> void:
 			_buffer_salto = 0.0
 			_coyote = 0.0
 	
-		# Disparo con buffer: si se pulsó durante el retroceso o la recarga, sale al terminar
-		if _buffer_disparo > 0.0 and tiene_pistola and not recargando:
+		# Disparo con buffer: si se pulsó durante la recarga, sale al terminar
+		if _buffer_disparo > 0.0 and tiene_pistola and not recargando and not esta_disparando and not cabeza_bloqueada:
 			_buffer_disparo = 0.0
 			disparar()
 		
@@ -154,15 +159,13 @@ func _physics_process(delta: float) -> void:
 			raycast.force_raycast_update()
 			if raycast.is_colliding():
 				var objeto_mirado = raycast.get_collider()
-				
-				# Si el objeto tiene la función 'recoger', se ejecuta
-				if objeto_mirado.has_method("recoger"):
+				if is_instance_valid(objeto_mirado) and objeto_mirado.has_method("recoger"):
 					var distancia = global_position.distance_to(objeto_mirado.global_position)
 					if distancia <= 3.0:
 						objeto_mirado.recoger(self)
 						Controles.vibrar(Controles.VIB_MEDIA)
 			
-		if direction and is_on_floor() and not esta_disparando:
+		if direction and is_on_floor():
 			tiempo_paso += delta * velocity.length() * 1.5
 			var amplitud = 0.02
 			if velocidad_actual == SPEED_RUN:
@@ -178,7 +181,6 @@ func _physics_process(delta: float) -> void:
 			camara.fov = lerp(camara.fov, FOV_APUNTADO, 10.0 * delta)
 		else:
 			camara.fov = lerp(camara.fov, FOV_NORMAL, 10.0 * delta)
-	
 	else:
 		velocity.x = lerp(velocity.x, 0.0, 8.0 * delta)
 		velocity.z = lerp(velocity.z, 0.0, 8.0 * delta)
@@ -187,11 +189,9 @@ func _physics_process(delta: float) -> void:
 	if raycast.is_colliding():
 		var objetivo_mirado = raycast.get_collider()
 		if is_instance_valid(objetivo_mirado):
-			# 1. Si miramos a un enemigo
 			if objetivo_mirado.has_method("recibir_dano") or objetivo_mirado.has_method("alertar"):
 				mirilla.color = Color(0.714, 0.0, 0.157, 1.0) 
 				texto_interaccion.visible = false
-			# 2. Si miramos a un objeto interactuable
 			elif objetivo_mirado.has_method("recoger"):
 				var distancia = global_position.distance_to(objetivo_mirado.global_position)
 				if distancia <= 3.0:
@@ -204,7 +204,6 @@ func _physics_process(delta: float) -> void:
 				else:
 					mirilla.color = Color(1, 1, 1)
 					texto_interaccion.visible = false
-			# 3. Si es pared o suelo
 			else:
 				mirilla.color = Color(1, 1, 1) 
 				texto_interaccion.visible = false
@@ -218,7 +217,6 @@ func _physics_process(delta: float) -> void:
 	if vector_retroceso.length() > 0.1:
 		velocity.x += vector_retroceso.x
 		velocity.z += vector_retroceso.z
-		
 		vector_retroceso = vector_retroceso.lerp(Vector3.ZERO, 10.0 * delta)
 	else:
 		vector_retroceso = Vector3.ZERO
@@ -232,8 +230,27 @@ func _physics_process(delta: float) -> void:
 		texto_municion.visible = false
 
 func disparar():
+	if cabeza_bloqueada or esta_disparando:
+		return
+
 	if municion_actual <= 0:
-		print("Cargador vacío")
+		cabeza_bloqueada = true
+		var rotacion_y_previa: float = cabeza.rotation.y
+		if mensaje_recarga != null:
+			mensaje_recarga.visible = true
+
+		var tween = create_tween()
+		tween.tween_property(cabeza, "rotation:y", rotacion_y_previa + deg_to_rad(12), 0.08)
+		tween.tween_property(cabeza, "rotation:y", rotacion_y_previa - deg_to_rad(12), 0.08)
+		tween.tween_property(cabeza, "rotation:y", rotacion_y_previa, 0.08)
+		tween.tween_callback(func():
+			cabeza.rotation.y = rotacion_y_previa
+			cabeza_bloqueada = false
+		)
+
+		if mensaje_recarga != null:
+			await get_tree().create_timer(1.5).timeout
+			mensaje_recarga.visible = false
 		return
 		
 	municion_actual -= 1
@@ -241,7 +258,11 @@ func disparar():
 	Controles.vibrar(Controles.VIB_CORTA)
 	esta_disparando = true
 	
-	var direccion_retroceso = pivot.transform.basis.z.normalized()
+	var sonido_disparo = get_node_or_null("SonidoDisparo")
+	if sonido_disparo != null:
+		sonido_disparo.play()
+	
+	var direccion_retroceso = transform.basis.z.normalized()
 	velocity.x = direccion_retroceso.x * 10.0
 	velocity.z = direccion_retroceso.z * 10.0
 	
@@ -249,23 +270,27 @@ func disparar():
 	
 	if raycast.is_colliding():
 		var objetivo = raycast.get_collider()
-		
-		if objetivo.has_method("recibir_dano"):
+		if is_instance_valid(objetivo) and objetivo.has_method("recibir_dano"):
 			var direccion_tiro = global_position.direction_to(objetivo.global_position)
 			objetivo.recibir_dano(35, direccion_tiro, self)
 		
+	var z_previa: float = camara.position.z
 	var tween = create_tween()
-	var posicion_original_z = 7.0
-	
-	tween.tween_property(camara, "position:z", 0.5, 0.0)
-	tween.tween_property(camara, "position:z", posicion_original_z, 0.8)
-	tween.tween_callback(func(): esta_disparando = false)
+	tween.tween_property(camara, "position:z", z_previa + 0.25, 0.05)
+	tween.tween_property(camara, "position:z", z_previa, 0.2)
+	tween.tween_callback(func():
+		camara.position.z = z_previa
+		esta_disparando = false
+	)
 
 func recargar():
 	if municion_actual == tamano_cargador or municion_reserva <= 0:
 		return
 	
 	recargando = true
+	var sonido_recarga = get_node_or_null("SonidoRecarga")
+	if sonido_recarga != null:
+		sonido_recarga.play()
 	Telemetria.evento("reload")
 	print("Recargando...")
 	
@@ -304,8 +329,6 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3 = Vector3.ZERO, _ata
 		print("¡ESTÁS MUERTO!")
 		esta_muerto = true
 		Telemetria.muerte(fuente)
-		# Opcional: reiniciar el nivel para poder volver a intentarlo (y medir más muertes):
-		# get_tree().create_timer(1.5).timeout.connect(func(): get_tree().reload_current_scene())
 
 func curar(cantidad: int):
 	Telemetria.evento("heal", {"amount": cantidad})

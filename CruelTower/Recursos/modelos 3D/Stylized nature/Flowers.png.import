@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://btyu8517xo86d"
 path.s3tc="res://.godot/imported/Flowers.png-501ee1961bac9306962a93c36a4d212f.s3tc.ctex"
+path.etc2="res://.godot/imported/Flowers.png-501ee1961bac9306962a93c36a4d212f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Recursos/modelos 3D/Stylized nature/Flowers.png"
-dest_files=["res://.godot/imported/Flowers.png-501ee1961bac9306962a93c36a4d212f.s3tc.ctex"]
+dest_files=["res://.godot/imported/Flowers.png-501ee1961bac9306962a93c36a4d212f.s3tc.ctex", "res://.godot/imported/Flowers.png-501ee1961bac9306962a93c36a4d212f.etc2.ctex"]
 
 [params]
 
