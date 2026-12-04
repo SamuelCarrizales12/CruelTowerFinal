@@ -22,6 +22,7 @@ Pausa="*uid://b4lyqac7av3lb"
 Telemetria="*uid://cwcxjlog3imr7"
 Controles="*uid://cn0xqrhssji0y"
 EstadoNivel="*res://Scripts/EstadoNivel.gd"
+EventosSonido="*res://Scripts/eventos_sonido.gd"
 
 [display]
 
