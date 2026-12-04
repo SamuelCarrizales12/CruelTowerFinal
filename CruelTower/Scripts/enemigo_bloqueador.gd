@@ -9,6 +9,7 @@ signal estado_bloqueo_cambiado(aturdido: bool)
 @export var vida_maxima: int = 105
 @export var duracion_aturdimiento: float = 4.5
 @export var dano_empuje: int = 5
+@export var velocidad_giro_mirada: float = 5.0
 
 @onready var visual: Node3D = $Visual
 @onready var colision_bloqueo: CollisionShape3D = $CollisionShape3D
@@ -24,6 +25,7 @@ var nombre_manada: String = "bloqueador"
 var _timer_aturdimiento: float = 0.0
 var _escala_visual_base: Vector3 = Vector3.ONE
 var _cooldown_empuje: float = 0.0
+var _jugador: Node3D = null
 
 
 func _ready() -> void:
@@ -31,9 +33,11 @@ func _ready() -> void:
 	vida_actual = vida_maxima
 	if visual:
 		_escala_visual_base = visual.scale
+		visual.rotation.y = PI
 	if area_empuje:
 		area_empuje.body_entered.connect(_on_area_empuje_body_entered)
 	_actualizar_visual()
+	call_deferred("_mirar_al_jugador", 1.0)
 
 
 func _process(delta: float) -> void:
@@ -49,6 +53,27 @@ func _process(delta: float) -> void:
 			etiqueta.text = "ATURDIDO (%.1fs)" % maxf(_timer_aturdimiento, 0.0)
 		if _timer_aturdimiento <= 0.0:
 			_recuperar_bloqueo()
+	else:
+		_mirar_al_jugador(clampf(velocidad_giro_mirada * delta, 0.0, 1.0))
+
+
+func _mirar_al_jugador(factor: float) -> void:
+	if not visual:
+		return
+	if not is_instance_valid(_jugador):
+		_jugador = get_tree().get_first_node_in_group("jugador") as Node3D
+		if not is_instance_valid(_jugador):
+			_jugador = get_tree().get_first_node_in_group("player") as Node3D
+	if not is_instance_valid(_jugador):
+		return
+
+	var pos_local: Vector3 = to_local(_jugador.global_position)
+	pos_local.y = 0.0
+	if pos_local.length_squared() < 0.01:
+		return
+	var dir_local: Vector3 = pos_local.normalized()
+	var angulo_obj: float = atan2(-dir_local.x, -dir_local.z)
+	visual.rotation.y = lerp_angle(visual.rotation.y, angulo_obj, factor)
 
 
 func _on_area_empuje_body_entered(body: Node3D) -> void:

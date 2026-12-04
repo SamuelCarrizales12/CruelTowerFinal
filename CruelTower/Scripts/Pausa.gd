@@ -15,6 +15,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if capa != null:
 		return
+	if has_node("/root/EstadoNivel") and get_node("/root/EstadoNivel").jugador_esta_muerto:
+		return
 	if not _estamos_en_el_juego():
 		return
 	

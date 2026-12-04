@@ -15,6 +15,7 @@ const COYOTE_TIME = 0.12         # segundos para saltar tras dejar el suelo
 const BUFFER_TIME = 0.12         # segundos que se recuerda un botón presionado antes de tiempo
 
 const TOUCH_CONTROLS = preload("res://Scripts/TouchControls.gd")
+const PANTALLA_MUERTE = preload("res://Scripts/pantalla_muerte.gd")
 
 @onready var cabeza: Node3D = $blockbench_export/Waist/Head2
 @onready var pivot: Node3D = $blockbench_export/Waist/Head2/CameraPivot
@@ -418,6 +419,21 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3 = Vector3.ZERO, _ata
 		jugador_murio.emit(fuente)
 		if has_node("/root/EstadoNivel"):
 			EstadoNivel.registrar_muerte_jugador(fuente)
+		_mostrar_pantalla_muerte(fuente)
+
+
+func _mostrar_pantalla_muerte(causa: String) -> void:
+	if get_tree() == null:
+		return
+	var contenedor: Node = get_tree().current_scene
+	if contenedor == null:
+		contenedor = get_tree().root
+	if contenedor == null or contenedor.get_node_or_null("PantallaMuerte") != null:
+		return
+	var pantalla := PANTALLA_MUERTE.new()
+	pantalla.name = "PantallaMuerte"
+	pantalla.causa_muerte = causa
+	contenedor.add_child(pantalla)
 
 func tiene_algun_arma() -> bool:
 	return tiene_pistola or tiene_arma_2

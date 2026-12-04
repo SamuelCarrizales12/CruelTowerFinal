@@ -41,6 +41,7 @@ velocidad_respiracion = 1.4
 activar_colores_vertice = false
 
 [node name="Model" parent="Visual" instance=ExtResource("3_model")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
 
 [node name="node_7" parent="Visual/Model/group_0" index="0"]
 material_override = ExtResource("4_mat")
