@@ -18,6 +18,7 @@ var _botones: Array[Dictionary] = [
 	{"texto": "SALTO", "accion": "saltar", "radio": 54.0, "off": Vector2(120, 310), "ancla": "br", "dedo": -1},
 	{"texto": "E", "accion": "interactuar", "radio": 50.0, "off": Vector2(300, 260), "ancla": "br", "dedo": -1},
 	{"texto": "R", "accion": "recargar", "radio": 48.0, "off": Vector2(450, 200), "ancla": "br", "dedo": -1},
+	{"texto": "ARMA", "accion": "cambiar_arma", "radio": 48.0, "off": Vector2(450, 320), "ancla": "br", "dedo": -1},
 	{"texto": "II", "accion": "", "radio": 44.0, "off": Vector2(80, 80), "ancla": "tr", "dedo": -1},
 ]
 
@@ -47,7 +48,7 @@ func _notification(what: int) -> void:
 		_soltar_todo()
 
 func _actualizar() -> void:
-	var activo := Controles.es_tactil()
+	var activo: bool = Controles.es_tactil()
 	if visible and not activo:
 		_soltar_todo()
 	visible = activo
@@ -59,8 +60,8 @@ func _actualizar() -> void:
 
 func _recalcular() -> void:
 	var vp := get_viewport().get_visible_rect().size
-	var m := Controles.margenes_seguros(vp)  # izquierda, arriba, derecha, abajo
-	var t := Controles.tamano
+	var m: Vector4 = Controles.margenes_seguros(vp)  # izquierda, arriba, derecha, abajo
+	var t: float = Controles.tamano
 	_joy_radio = RADIO_JOYSTICK * t
 	_joy_centro = Vector2(
 		m.x + MARGEN_BORDE + _joy_radio + 30.0,

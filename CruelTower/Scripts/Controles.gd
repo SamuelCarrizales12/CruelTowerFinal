@@ -112,9 +112,13 @@ func _aplicar_mapa() -> void:
 # Crea las acciones que falten y agrega el gamepad sin tocar tus teclas
 func _asegurar_acciones() -> void:
 	_tecla("saltar", KEY_SPACE)
+	_tecla("arma_1", KEY_1)
+	_tecla("arma_2", KEY_2)
+	_tecla("cambiar_arma", KEY_Q)
 	_pad_boton("saltar", JOY_BUTTON_A)
 	_pad_boton("interactuar", JOY_BUTTON_X)
 	_pad_boton("recargar", JOY_BUTTON_Y)
+	_pad_boton("cambiar_arma", JOY_BUTTON_LEFT_SHOULDER)
 	_pad_boton("correr", JOY_BUTTON_LEFT_STICK)
 	_pad_eje("disparar", JOY_AXIS_TRIGGER_RIGHT, 1.0)
 	_pad_eje("apuntar", JOY_AXIS_TRIGGER_LEFT, 1.0)
