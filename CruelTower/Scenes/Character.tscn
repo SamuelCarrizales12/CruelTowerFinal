@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://jv8thcbtqm3b" path="res://Recursos/charact.png" id="2_7ig0a"]
 [ext_resource type="Texture2D" uid="uid://mhadc456rfw3" path="res://Recursos/modelos 3D/skin2_0.png" id="2_677pu"]
 [ext_resource type="AudioStream" uid="uid://cdr8svhpsw57d" path="res://Recursos/Sonidos/scottishperson-sound-effects-single-gun-shot-247124.mp3" id="4_v7dgu"]
+[ext_resource type="Texture2D" uid="uid://mtqpmo0f8e1c" path="res://Recursos/icon.png" id="4_xloa1"]
+[ext_resource type="Texture2D" uid="uid://be5hd0qkh0nvn" path="res://Recursos/Scary2.png" id="5_4b18b"]
 [ext_resource type="AudioStream" uid="uid://d0v2t1u8q07bk" path="res://Recursos/Sonidos/dragon-studio-gun-reload-2-504027.mp3" id="5_vdqda"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6c2oq"]
@@ -561,6 +563,30 @@ offset_bottom = 391.0
 text = "Presiona [ R ] para recargar"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ContadorCirculo" type="RichTextLabel" parent="CanvasLayer" unique_id=140872253]
+offset_left = 1088.0
+offset_top = 15.0
+offset_right = 1272.0
+offset_bottom = 64.0
+bbcode_enabled = true
+fit_content = true
+
+[node name="Icon" type="Sprite2D" parent="CanvasLayer" unique_id=2039028143]
+position = Vector2(1048, 32)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_xloa1")
+
+[node name="ContadorColeccionables" type="Label" parent="CanvasLayer" unique_id=1198436384]
+offset_left = 1088.0
+offset_top = 88.0
+offset_right = 1272.0
+offset_bottom = 133.0
+
+[node name="Scary2" type="Sprite2D" parent="CanvasLayer" unique_id=851554797]
+position = Vector2(1048, 112)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("5_4b18b")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1787889576]
 

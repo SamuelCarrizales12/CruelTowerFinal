@@ -23,6 +23,7 @@ var vida := 100
 var aturdido := false
 
 var muerto := false
+var _en_circulo := false
 @export var tex_explosion1: Texture2D
 @export var tex_explosion2: Texture2D
 @export var tex_explosion3: Texture2D
@@ -38,11 +39,12 @@ const TIEMPO_ENTRE_GOLPES := 1.0
 var cooldown_rebote := 0.0
 
 func _ready():
+	add_to_group("enemigos")
 	add_to_group(nombre_manada)
 	$CyberRadio.play()
 
 func alertar(quien_disparo: Node3D):
-	if not is_instance_valid(quien_disparo) or muerto:
+	if not is_instance_valid(quien_disparo) or muerto or _en_circulo:
 		return
 
 	var cambio_objetivo := not persiguiendo or objetivo != quien_disparo
@@ -55,7 +57,7 @@ func alertar(quien_disparo: Node3D):
 		get_tree().call_group(nombre_manada, "alertar", quien_disparo)
 
 func _unirse_a_persecucion(nuevo_objetivo: Node3D) -> void:
-	if not is_instance_valid(nuevo_objetivo) or muerto:
+	if not is_instance_valid(nuevo_objetivo) or muerto or _en_circulo:
 		return
 	if not persiguiendo or objetivo != nuevo_objetivo:
 		persiguiendo = true
@@ -66,15 +68,35 @@ func _unirse_a_persecucion(nuevo_objetivo: Node3D) -> void:
 			get_tree().call_group(nombre_manada, "alertar", nuevo_objetivo)
 
 func rebotar_contra(direccion_empuje: Vector3) -> void:
-	if muerto or cooldown_rebote > 0.0:
+	if muerto or _en_circulo or cooldown_rebote > 0.0:
 		return
 	cooldown_rebote = 0.25
 	aturdido = true
 	direccion_empuje.y = 0.4
 	velocity = direccion_empuje.normalized() * 8.0
 	await get_tree().create_timer(0.2).timeout
-	if not muerto:
+	if not muerto and not _en_circulo:
 		aturdido = false
+
+func entrar_en_circulo() -> void:
+	if _en_circulo or muerto:
+		return
+	_en_circulo = true
+	muerto = true
+	persiguiendo = false
+	aturdido = true
+	set_physics_process(false)
+	set_process(false)
+	if has_node("CollisionShape3D"):
+		$CollisionShape3D.set_deferred("disabled", true)
+	queue_free()
+
+func _notificar_eliminacion_externa() -> void:
+	if _en_circulo:
+		return
+	var circulo := get_tree().get_first_node_in_group("circulo_objetivo")
+	if is_instance_valid(circulo) and circulo.has_method("registrar_enemigo_eliminado"):
+		circulo.registrar_enemigo_eliminado(self)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -107,7 +129,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	# --- COLISIONES: REBOTE ENTRE ENEMIGOS, ENLACE ENTRE MANADAS Y DAÑO AL JUGADOR ---
-	if not muerto:
+	if not muerto and not _en_circulo:
 		for i in get_slide_collision_count():
 			var colision = get_slide_collision(i)
 			var objeto_chocado = colision.get_collider()
@@ -143,7 +165,7 @@ func _process(delta: float) -> void:
 	sprite.position.y = pos_y_inicial + sin(tiempo * VELOCIDAD_FLOTE) * AMPLITUD
 
 func recibir_dano(cantidad: int, direccion_impacto: Vector3, atacante: Node3D):
-	if muerto:
+	if muerto or _en_circulo:
 		return
 		
 	vida -= cantidad
@@ -166,10 +188,14 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3, atacante: Node3D):
 	velocity = direccion_impacto * 12.0
 	
 	await get_tree().create_timer(0.3).timeout
-	aturdido = false
+	if not muerto and not _en_circulo:
+		aturdido = false
 
 func morir():
+	if muerto:
+		return
 	muerto = true
+	_notificar_eliminacion_externa()
 	Telemetria.evento("enemy_kill", {"enemy": nombre_manada}, global_position)
 	aturdido = true
 	$CollisionShape3D.set_deferred("disabled", true)

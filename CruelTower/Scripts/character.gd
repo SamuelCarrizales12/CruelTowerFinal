@@ -31,6 +31,8 @@ var tiene_pistola := false
 @onready var texto_interaccion = $CanvasLayer/Label
 @onready var texto_municion = $CanvasLayer/TextoMunicion
 @onready var barra_vida = $CanvasLayer/BarraVida
+@onready var texto_objetivo: RichTextLabel = get_node_or_null("CanvasLayer/ContadorCirculo")
+@onready var texto_coleccionables: Label = get_node_or_null("CanvasLayer/ContadorColeccionables")
 
 var municion_actual := 12
 var tamano_cargador := 12
@@ -42,6 +44,7 @@ var salud_actual := 100
 var vector_retroceso := Vector3.ZERO
 
 var coleccionables_obtenidos := []
+@export var total_coleccionables_hud: int = 0
 var esta_muerto := false
 
 var _coyote := 0.0
@@ -54,6 +57,8 @@ func _ready():
 	barra_vida.value = salud_actual
 	if mensaje_recarga != null:
 		mensaje_recarga.visible = false
+	if texto_objetivo != null:
+		texto_objetivo.bbcode_enabled = true
 	
 	# HUD anclado a las esquinas + controles táctiles (solo se muestran si corresponde)
 	_acomodar_hud()
@@ -66,6 +71,32 @@ func _ready():
 	# --- TELEMETRÍA ---
 	add_to_group("jugador")
 	Telemetria.iniciar_run(self, str(SaveLoad.contents_to_save.get("level_name", "Nivel 1")))
+	call_deferred("_inicializar_meta_coleccionables")
+
+func _inicializar_meta_coleccionables() -> void:
+	if total_coleccionables_hud <= 0:
+		var en_grupo := get_tree().get_nodes_in_group("coleccionables").size()
+		if en_grupo > 0:
+			total_coleccionables_hud = en_grupo
+	actualizar_hud_coleccionables()
+
+func actualizar_hud_coleccionables(total_objetivo: int = -1) -> void:
+	if total_objetivo > 0:
+		total_coleccionables_hud = total_objetivo
+	elif total_coleccionables_hud <= 0:
+		var en_grupo := get_tree().get_nodes_in_group("coleccionables").size()
+		if en_grupo > 0:
+			total_coleccionables_hud = en_grupo
+
+	if texto_coleccionables == null:
+		return
+
+	var actuales := coleccionables_obtenidos.size()
+	if total_coleccionables_hud > 0:
+		texto_coleccionables.text = "Coleccionables: %d / %d" % [actuales, total_coleccionables_hud]
+	else:
+		texto_coleccionables.text = "Coleccionables: %d" % actuales
+	texto_coleccionables.visible = true
 
 # Con canvas_items + expand el HUD debe anclarse, o se corre en pantallas anchas
 func _acomodar_hud() -> void:

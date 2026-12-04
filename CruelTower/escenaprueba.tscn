@@ -18,18 +18,17 @@
 [ext_resource type="PackedScene" uid="uid://cr8avlwfokjra" path="res://Scenes/Pgrande.tscn" id="16_isc2m"]
 [ext_resource type="Texture2D" uid="uid://b0j6kt2knuy8n" path="res://Recursos/Win5.png" id="16_kay2m"]
 [ext_resource type="Texture2D" uid="uid://oahnqnfno2ru" path="res://Recursos/Surprise.png" id="17_csh3u"]
-[ext_resource type="Script" uid="uid://84l2o8hm7n47" path="res://entregaarma.gd" id="18_f7i05"]
+[ext_resource type="Script" uid="uid://d252nie5ukylm" path="res://circulorecoleccio.gd" id="19_u83vv"]
+[ext_resource type="Texture2D" uid="uid://c5vy6kd18nn5s" path="res://Recursos/PlayerUpBase.png" id="20_pl2g1"]
 
 [sub_resource type="Environment" id="Environment_0kfr3"]
 ssao_radius = 0.48
 ssao_intensity = 2.62
-fog_enabled = true
 fog_light_energy = 0.72
 fog_density = 0.1681
 fog_height_density = -0.3371
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ms6xa"]
-size = Vector3(6.206543, 4.5875244, 2.6524048)
+[sub_resource type="SphereShape3D" id="SphereShape3D_ms6xa"]
 
 [node name="Node3D" type="Node3D" unique_id=295784810]
 script = ExtResource("1_103w2")
@@ -81,7 +80,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5457257, 1.2722185, -1.971
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4720638, 0.19132137, -3.9600687)
 
 [node name="coleccionables" type="Node3D" parent="." unique_id=1558447957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.564873, 1.1826999, -12.016678)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.565, 2, -12.017)
 
 [node name="ObjetoColeccionable" parent="coleccionables" unique_id=1144502354 instance=ExtResource("6_q2kgp")]
 nombre_objeto = "mona china 1"
@@ -92,7 +91,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.079988, -0.96825695, -84.
 imagen_objeto = ExtResource("16_kay2m")
 
 [node name="ObjetoColeccionable3" parent="coleccionables" unique_id=353127902 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.477562, -0.6802833, 34.757744)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.543541, -0.6802833, 34.757744)
 imagen_objeto = ExtResource("17_csh3u")
 
 [node name="ObjetoColeccionable4" parent="coleccionables" unique_id=1221343386 instance=ExtResource("6_q2kgp")]
@@ -108,7 +107,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.116573, 1.7563426, -63.779
 imagen_objeto = ExtResource("7_14pon")
 
 [node name="ObjetoColeccionable7" parent="coleccionables" unique_id=637896184 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.0527, 12.094108, -84.87379)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.10258, 7.4317274, -79.13205)
 imagen_objeto = ExtResource("7_14pon")
 
 [node name="ObjetoColeccionable8" parent="coleccionables" unique_id=1663835708 instance=ExtResource("6_q2kgp")]
@@ -125,42 +124,6 @@ imagen_objeto = ExtResource("16_kay2m")
 
 [node name="Botiquin" parent="." unique_id=1130389143 instance=ExtResource("8_q2kgp")]
 transform = Transform3D(0.7494543, 0, -0.662056, 0, 1, 0, 0.662056, 0, 0.7494543, 0.3175189, 0.13400006, -9.432624)
-
-[node name="Area3D" type="Area3D" parent="." unique_id=811154217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -77)
-visible = false
-script = ExtResource("18_f7i05")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1762856204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07055664, 2.2972906, 0.8262024)
-shape = SubResource("BoxShape3D_ms6xa")
-debug_color = Color(0, 0.6, 0.69803923, 1)
-
-[node name="DialogoArmaLayer" type="CanvasLayer" parent="." unique_id=1098353810]
-visible = false
-
-[node name="ColorRect" type="ColorRect" parent="DialogoArmaLayer" unique_id=1140029942]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -431.5
-offset_top = -183.0
-offset_right = 431.5
-grow_horizontal = 2
-grow_vertical = 0
-color = Color(0, 0, 0, 0.18431373)
-
-[node name="Label" type="Label" parent="DialogoArmaLayer/ColorRect" unique_id=1690955353]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Button" type="Button" parent="DialogoArmaLayer/ColorRect/Label" unique_id=909176891]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
 
 [node name="enemigosmanda1" type="Node3D" parent="." unique_id=1786918141]
 
@@ -332,7 +295,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.52605, 0.7600002, -17.1873
 nombre_manada = "manada_6"
 
 [node name="enemigosmanada7" type="Node3D" parent="." unique_id=778813471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.57872, 6.76, -106.35001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.71426, 2.2767348, -106.35001)
 
 [node name="Enemigo1" parent="enemigosmanada7" unique_id=896226640 instance=ExtResource("3_xf22r")]
 nombre_manada = "manada_7"
@@ -381,4 +344,16 @@ nombre_manada = "manada_8"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.18291, 0.76, -95.96619)
 nombre_manada = "manada_8"
 
-[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[node name="Area3D" type="Area3D" parent="." unique_id=206471128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 0, -105)
+script = ExtResource("19_u83vv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1739643198]
+transform = Transform3D(18, 0, 0, 0, 18, 0, 0, 0, 18, 0, 0, 0)
+shape = SubResource("SphereShape3D_ms6xa")
+debug_color = Color(0, 0.52156866, 0.60784316, 1)
+
+[node name="Sprite3D" type="Sprite3D" parent="Area3D" unique_id=708257811]
+transform = Transform3D(6.5, 0, 0, 0, -2.84124e-07, -6.5, 0, 6.5, -2.84124e-07, 0, 0.07, 0)
+modulate = Color(0.13333334, 0.34901962, 0.3529412, 0.29803923)
+texture = ExtResource("20_pl2g1")
