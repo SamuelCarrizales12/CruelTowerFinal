@@ -15,6 +15,9 @@ const VELOCIDAD_FLOTE := 3.0
 var persiguiendo := false
 var objetivo: Node3D = null
 const SPEED = 1.5
+var _tiempo_ruta := 0.0
+var _dir_movimiento := Vector3.ZERO
+var _manada_alertada := false
 
 var vida := 100
 var aturdido := false
@@ -42,11 +45,13 @@ func alertar(quien_disparo: Node3D):
 	if not is_instance_valid(quien_disparo) or muerto:
 		return
 
-	var ya_tenia_mismo_objetivo := persiguiendo and objetivo == quien_disparo
+	var cambio_objetivo := not persiguiendo or objetivo != quien_disparo
 	persiguiendo = true
 	objetivo = quien_disparo
+	_tiempo_ruta = 0.0
 
-	if not ya_tenia_mismo_objetivo:
+	if cambio_objetivo and not _manada_alertada:
+		_manada_alertada = true
 		get_tree().call_group(nombre_manada, "alertar", quien_disparo)
 
 func _unirse_a_persecucion(nuevo_objetivo: Node3D) -> void:
@@ -55,7 +60,10 @@ func _unirse_a_persecucion(nuevo_objetivo: Node3D) -> void:
 	if not persiguiendo or objetivo != nuevo_objetivo:
 		persiguiendo = true
 		objetivo = nuevo_objetivo
-		get_tree().call_group(nombre_manada, "alertar", nuevo_objetivo)
+		_tiempo_ruta = 0.0
+		if not _manada_alertada:
+			_manada_alertada = true
+			get_tree().call_group(nombre_manada, "alertar", nuevo_objetivo)
 
 func rebotar_contra(direccion_empuje: Vector3) -> void:
 	if muerto or cooldown_rebote > 0.0:
@@ -79,13 +87,17 @@ func _physics_process(delta: float) -> void:
 
 	if not aturdido:
 		if persiguiendo and is_instance_valid(objetivo):
-			var direccion = global_position.direction_to(objetivo.global_position)
-			direccion.y = 0
-			direccion = direccion.normalized()
-			
-			velocity.x = direccion.x * SPEED
-			velocity.z = direccion.z * SPEED
+			_tiempo_ruta -= delta
+			if _tiempo_ruta <= 0.0:
+				_tiempo_ruta = 0.15
+				var dir := global_position.direction_to(objetivo.global_position)
+				dir.y = 0.0
+				_dir_movimiento = dir.normalized()
+
+			velocity.x = _dir_movimiento.x * SPEED
+			velocity.z = _dir_movimiento.z * SPEED
 		else:
+			_dir_movimiento = Vector3.ZERO
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 			velocity.z = move_toward(velocity.z, 0, SPEED)
 	else:
@@ -94,7 +106,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	# --- COLISIONES: REBOTE ENTRE ENEMIGOS Y DAÑO AL JUGADOR ---
+	# --- COLISIONES: REBOTE ENTRE ENEMIGOS, ENLACE ENTRE MANADAS Y DAÑO AL JUGADOR ---
 	if not muerto:
 		for i in get_slide_collision_count():
 			var colision = get_slide_collision(i)
@@ -103,7 +115,7 @@ func _physics_process(delta: float) -> void:
 			if not is_instance_valid(objeto_chocado):
 				continue
 
-			# 1. Choque contra otro enemigo: contagia persecución y rebota ambos
+			# 1. Choque contra otro enemigo: contagia persecución y rebota sin dañar
 			if objeto_chocado.has_method("rebotar_contra"):
 				if persiguiendo and is_instance_valid(objetivo):
 					objeto_chocado._unirse_a_persecucion(objetivo)
@@ -115,7 +127,7 @@ func _physics_process(delta: float) -> void:
 				rebotar_contra(-dir_rebote)
 				continue
 
-			# 2. Choque contra el jugador: aplica daño sin aturdirse
+			# 2. Choque contra el jugador: aplica daño sin aturdir al enemigo
 			if not aturdido and cooldown_ataque <= 0.0 and (objeto_chocado.is_in_group("jugador") or objeto_chocado.has_method("curar")):
 				var direccion_golpe = global_position.direction_to(objeto_chocado.global_position)
 				direccion_golpe.y = 0

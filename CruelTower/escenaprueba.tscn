@@ -18,10 +18,12 @@
 [ext_resource type="PackedScene" uid="uid://cr8avlwfokjra" path="res://Scenes/Pgrande.tscn" id="16_isc2m"]
 [ext_resource type="Texture2D" uid="uid://b0j6kt2knuy8n" path="res://Recursos/Win5.png" id="16_kay2m"]
 [ext_resource type="Texture2D" uid="uid://oahnqnfno2ru" path="res://Recursos/Surprise.png" id="17_csh3u"]
+[ext_resource type="Script" uid="uid://84l2o8hm7n47" path="res://entregaarma.gd" id="18_f7i05"]
 
 [sub_resource type="Environment" id="Environment_0kfr3"]
 ssao_radius = 0.48
 ssao_intensity = 2.62
+fog_enabled = true
 fog_light_energy = 0.72
 fog_density = 0.1681
 fog_height_density = -0.3371
@@ -71,6 +73,94 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -127
 
 [node name="Mapa2" parent="Mapa" unique_id=1145079031 instance=ExtResource("9_14pon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 0, 33.000004)
+
+[node name="PistolaRecogible" parent="." unique_id=1144396916 instance=ExtResource("4_stini")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5457257, 1.2722185, -1.9714211)
+
+[node name="CajaMunicion" parent="." unique_id=1514964922 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4720638, 0.19132137, -3.9600687)
+
+[node name="coleccionables" type="Node3D" parent="." unique_id=1558447957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.564873, 1.1826999, -12.016678)
+
+[node name="ObjetoColeccionable" parent="coleccionables" unique_id=1144502354 instance=ExtResource("6_q2kgp")]
+nombre_objeto = "mona china 1"
+imagen_objeto = ExtResource("7_14pon")
+
+[node name="ObjetoColeccionable2" parent="coleccionables" unique_id=1965366986 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.079988, -0.96825695, -84.40212)
+imagen_objeto = ExtResource("16_kay2m")
+
+[node name="ObjetoColeccionable3" parent="coleccionables" unique_id=353127902 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.477562, -0.6802833, 34.757744)
+imagen_objeto = ExtResource("17_csh3u")
+
+[node name="ObjetoColeccionable4" parent="coleccionables" unique_id=1221343386 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.081726, -1.0100813, 14.795595)
+imagen_objeto = ExtResource("7_14pon")
+
+[node name="ObjetoColeccionable5" parent="coleccionables" unique_id=910388369 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.15844, -1.0182631, -41.141598)
+imagen_objeto = ExtResource("7_14pon")
+
+[node name="ObjetoColeccionable6" parent="coleccionables" unique_id=245887149 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.116573, 1.7563426, -63.77913)
+imagen_objeto = ExtResource("7_14pon")
+
+[node name="ObjetoColeccionable7" parent="coleccionables" unique_id=637896184 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.0527, 12.094108, -84.87379)
+imagen_objeto = ExtResource("7_14pon")
+
+[node name="ObjetoColeccionable8" parent="coleccionables" unique_id=1663835708 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.23614, 0.5, -101.516174)
+imagen_objeto = ExtResource("17_csh3u")
+
+[node name="ObjetoColeccionable9" parent="coleccionables" unique_id=1312920011 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.55697, 2.0316586, -95.08698)
+imagen_objeto = ExtResource("7_14pon")
+
+[node name="ObjetoColeccionable10" parent="coleccionables" unique_id=1032713864 instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.417549, 7.8323584, -106.59078)
+imagen_objeto = ExtResource("16_kay2m")
+
+[node name="Botiquin" parent="." unique_id=1130389143 instance=ExtResource("8_q2kgp")]
+transform = Transform3D(0.7494543, 0, -0.662056, 0, 1, 0, 0.662056, 0, 0.7494543, 0.3175189, 0.13400006, -9.432624)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=811154217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -77)
+visible = false
+script = ExtResource("18_f7i05")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1762856204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07055664, 2.2972906, 0.8262024)
+shape = SubResource("BoxShape3D_ms6xa")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="DialogoArmaLayer" type="CanvasLayer" parent="." unique_id=1098353810]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="DialogoArmaLayer" unique_id=1140029942]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -431.5
+offset_top = -183.0
+offset_right = 431.5
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 0.18431373)
+
+[node name="Label" type="Label" parent="DialogoArmaLayer/ColorRect" unique_id=1690955353]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Button" type="Button" parent="DialogoArmaLayer/ColorRect/Label" unique_id=909176891]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
 
 [node name="enemigosmanda1" type="Node3D" parent="." unique_id=1786918141]
 
@@ -125,64 +215,170 @@ nombre_manada = "manada_2"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6442976, 1.0197175, -55.75652)
 nombre_manada = "manada_2"
 
-[node name="PistolaRecogible" parent="." unique_id=1144396916 instance=ExtResource("4_stini")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5457257, 1.2722185, -1.9714211)
+[node name="enemigosmanada3" type="Node3D" parent="." unique_id=470487271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.20344, 0.88400006, -2.1630478)
 
-[node name="CajaMunicion" parent="." unique_id=1514964922 instance=ExtResource("5_r05mj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4720638, 0.19132137, -3.9600687)
+[node name="Enemigo1" parent="enemigosmanada3" unique_id=1080384644 instance=ExtResource("3_xf22r")]
+nombre_manada = "manada_3"
 
-[node name="Node3D2" type="Node3D" parent="." unique_id=1558447957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.564873, 1.1826999, -12.016678)
+[node name="Enemigo3" parent="enemigosmanada3" unique_id=2033873833 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5963707, 2.3841858e-07, 1.3605947)
+nombre_manada = "manada_3"
 
-[node name="ObjetoColeccionable" parent="Node3D2" unique_id=1144502354 instance=ExtResource("6_q2kgp")]
-nombre_objeto = "mona china 1"
-imagen_objeto = ExtResource("7_14pon")
+[node name="Enemigo2" parent="enemigosmanada3" unique_id=567849032 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3611145, 0, 0.9111979)
+nombre_manada = "manada_3"
 
-[node name="ObjetoColeccionable2" parent="Node3D2" unique_id=1965366986 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.079988, -0.96825695, -51.955795)
-imagen_objeto = ExtResource("16_kay2m")
+[node name="Enemigo4" parent="enemigosmanada3" unique_id=1354169363 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78025436, 0, 2.3744164)
+nombre_manada = "manada_3"
 
-[node name="ObjetoColeccionable3" parent="Node3D2" unique_id=353127902 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.477562, -0.6802833, 34.757744)
-imagen_objeto = ExtResource("17_csh3u")
+[node name="Enemigo5" parent="enemigosmanada3" unique_id=1669100006 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45082092, 0, 1.3185563)
+nombre_manada = "manada_3"
 
-[node name="ObjetoColeccionable4" parent="Node3D2" unique_id=1221343386 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.081726, -1.0100813, 14.795595)
-imagen_objeto = ExtResource("7_14pon")
+[node name="Enemigo6" parent="enemigosmanada3" unique_id=414978491 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5754852, 0, 5.0861287)
+nombre_manada = "manada_3"
 
-[node name="ObjetoColeccionable5" parent="Node3D2" unique_id=910388369 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.15844, -1.0182631, -41.141598)
-imagen_objeto = ExtResource("7_14pon")
+[node name="enemigosmanada4" type="Node3D" parent="." unique_id=396606551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.944105, 0.76, -127.12952)
 
-[node name="ObjetoColeccionable6" parent="Node3D2" unique_id=245887149 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.116573, 1.7563426, -63.77913)
-imagen_objeto = ExtResource("7_14pon")
+[node name="Enemigo7" parent="enemigosmanada4" unique_id=1761775891 instance=ExtResource("3_xf22r")]
+nombre_manada = "manada_4"
 
-[node name="ObjetoColeccionable7" parent="Node3D2" unique_id=637896184 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.0527, 12.094108, -84.87379)
-imagen_objeto = ExtResource("7_14pon")
+[node name="Enemigo9" parent="enemigosmanada4" unique_id=1809606556 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2834053, 1.7782421, -3.227539)
+nombre_manada = "manada_4"
 
-[node name="ObjetoColeccionable8" parent="Node3D2" unique_id=1663835708 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.893456, 4.8273, -96.46852)
-imagen_objeto = ExtResource("17_csh3u")
+[node name="Enemigo8" parent="enemigosmanada4" unique_id=1787025257 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9172916, 0, -1.5988159)
+nombre_manada = "manada_4"
 
-[node name="ObjetoColeccionable9" parent="Node3D2" unique_id=1312920011 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.55697, 2.0316586, -95.08698)
-imagen_objeto = ExtResource("7_14pon")
+[node name="Enemigo1" parent="enemigosmanada4" unique_id=341680428 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7288208, 0.9183171, -2.814621)
+nombre_manada = "manada_4"
 
-[node name="ObjetoColeccionable10" parent="Node3D2" unique_id=1032713864 instance=ExtResource("6_q2kgp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.417549, 7.8323584, -106.59078)
-imagen_objeto = ExtResource("16_kay2m")
+[node name="Enemigo2" parent="enemigosmanada4" unique_id=156423218 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2877369, 1.7707822, -0.038269043)
+nombre_manada = "manada_4"
 
-[node name="Botiquin" parent="." unique_id=1130389143 instance=ExtResource("8_q2kgp")]
-transform = Transform3D(0.7494543, 0, -0.662056, 0, 1, 0, 0.662056, 0, 0.7494543, 0.3175189, 0.13400006, -9.432624)
+[node name="Enemigo3" parent="enemigosmanada4" unique_id=900986821 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85325813, 2.4719002, -5.25502)
+nombre_manada = "manada_4"
 
-[node name="Area3D" type="Area3D" parent="." unique_id=811154217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -77)
+[node name="enemigosmanada5" type="Node3D" parent="." unique_id=1070027559]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1762856204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07055664, 2.2972906, 0.8262024)
-shape = SubResource("BoxShape3D_ms6xa")
-debug_color = Color(0, 0.6, 0.69803923, 1)
+[node name="Enemigo1" parent="enemigosmanada5" unique_id=1641891895 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.40414, 0.7600002, -89.13687)
+nombre_manada = "manada_5"
+
+[node name="Enemigo2" parent="enemigosmanada5" unique_id=874686086 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140.72116, 3.1233592, -91.00063)
+nombre_manada = "manada_5"
+
+[node name="Enemigo3" parent="enemigosmanada5" unique_id=2092731638 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.20586, 0.7600002, -92.69132)
+nombre_manada = "manada_5"
+
+[node name="Enemigo4" parent="enemigosmanada5" unique_id=1550745025 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.67593, 0.76, -87.51829)
+nombre_manada = "manada_5"
+
+[node name="Enemigo5" parent="enemigosmanada5" unique_id=1976415269 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.55743, 0.76, -94.07251)
+nombre_manada = "manada_5"
+
+[node name="Enemigo6" parent="enemigosmanada5" unique_id=27107544 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.61935, 1.9072022, -91.11891)
+nombre_manada = "manada_5"
+
+[node name="Enemigo7" parent="enemigosmanada5" unique_id=59122669 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.8334, 0.76, -97.03643)
+nombre_manada = "manada_5"
+
+[node name="Enemigo8" parent="enemigosmanada5" unique_id=241783773 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149.66728, 0.76, -88.69723)
+nombre_manada = "manada_5"
+
+[node name="enemigosmanada6" type="Node3D" parent="." unique_id=1565963168]
+
+[node name="Enemigo1" parent="enemigosmanada6" unique_id=647286787 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.4395, 0.76, -26.245905)
+nombre_manada = "manada_6"
+
+[node name="Enemigo2" parent="enemigosmanada6" unique_id=452943728 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.58974, 2.2500987, -31.159206)
+nombre_manada = "manada_6"
+
+[node name="Enemigo3" parent="enemigosmanada6" unique_id=193691078 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.47183, 0.76, -33.47587)
+nombre_manada = "manada_6"
+
+[node name="Enemigo4" parent="enemigosmanada6" unique_id=1329099224 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.48207, 0.76, -30.07291)
+nombre_manada = "manada_6"
+
+[node name="Enemigo5" parent="enemigosmanada6" unique_id=1886621098 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.85997, 0.76, -16.586536)
+nombre_manada = "manada_6"
+
+[node name="Enemigo6" parent="enemigosmanada6" unique_id=276312064 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.90522, 0.76, -33.517178)
+nombre_manada = "manada_6"
+
+[node name="Enemigo7" parent="enemigosmanada6" unique_id=23991301 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.52605, 0.7600002, -17.187357)
+nombre_manada = "manada_6"
+
+[node name="enemigosmanada7" type="Node3D" parent="." unique_id=778813471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.57872, 6.76, -106.35001)
+
+[node name="Enemigo1" parent="enemigosmanada7" unique_id=896226640 instance=ExtResource("3_xf22r")]
+nombre_manada = "manada_7"
+
+[node name="Enemigo2" parent="enemigosmanada7" unique_id=650009344 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0124054, 0.65377617, -3.016693)
+nombre_manada = "manada_7"
+
+[node name="Enemigo3" parent="enemigosmanada7" unique_id=1952762956 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1590424, -4.7683716e-07, -1.943161)
+nombre_manada = "manada_7"
+
+[node name="enemigooculto" type="Node3D" parent="." unique_id=66211979]
+
+[node name="Enemigo1" parent="enemigooculto" unique_id=251312078 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.524796, 0.7600002, -20.247696)
+nombre_manada = "manada_8"
+
+[node name="enemigomanada8" type="Node3D" parent="." unique_id=1090133572]
+
+[node name="Enemigo1" parent="enemigomanada8" unique_id=625644374 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.54922, 0.76, -77.600334)
+nombre_manada = "manada_8"
+
+[node name="Enemigo2" parent="enemigomanada8" unique_id=1546443222 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.393326, 0.76, -82.01402)
+nombre_manada = "manada_8"
+
+[node name="Enemigo3" parent="enemigomanada8" unique_id=80452575 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.13057, 0.76, -86.38977)
+nombre_manada = "manada_8"
+
+[node name="Enemigo4" parent="enemigomanada8" unique_id=407340466 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.07139, 2.175161, -85.39943)
+nombre_manada = "manada_8"
+
+[node name="Enemigo5" parent="enemigomanada8" unique_id=998336238 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.794014, 0.76, -86.47484)
+nombre_manada = "manada_8"
+
+[node name="Enemigo6" parent="enemigomanada8" unique_id=353402872 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.82736, 0.76, -91.65855)
+nombre_manada = "manada_8"
+
+[node name="Enemigo7" parent="enemigomanada8" unique_id=1002166772 instance=ExtResource("3_xf22r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.18291, 0.76, -95.96619)
+nombre_manada = "manada_8"
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
