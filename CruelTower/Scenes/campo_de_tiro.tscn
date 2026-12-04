@@ -69,15 +69,6 @@ size = Vector3(8.0, 0.95, 0.45)
 [sub_resource type="BoxMesh" id="Mesh_Viga"]
 size = Vector3(8.6, 0.35, 0.35)
 
-[sub_resource type="BoxMesh" id="Mesh_Poste1"]
-size = Vector3(0.12, 1.45, 0.12)
-
-[sub_resource type="BoxMesh" id="Mesh_Poste2"]
-size = Vector3(0.12, 2.05, 0.12)
-
-[sub_resource type="BoxMesh" id="Mesh_Poste3"]
-size = Vector3(0.12, 3.05, 0.12)
-
 [node name="CampoDeTiro" type="Node3D"]
 script = ExtResource("1_tut")
 
@@ -94,7 +85,7 @@ mesh = SubResource("Mesh_Piso")
 material_override = SubResource("Mat_Piso")
 
 [node name="ParedFondo" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 12.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 12.8)
 collision_layer = 1
 collision_mask = 0
 
@@ -154,12 +145,12 @@ mesh = SubResource("Mesh_AlaEntrada")
 material_override = SubResource("Mat_Pared")
 
 [node name="DintelEntrada" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0, 0.2)
 mesh = SubResource("Mesh_Dintel")
 material_override = SubResource("Mat_Madera")
 
 [node name="CartelEntrada" type="Label3D" parent="."]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 3.5, -0.08)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.35, -0.08)
 pixel_size = 0.008
 modulate = Color(0.96, 0.88, 0.72, 1)
 text = "CAMPO DE TIRO"
@@ -188,21 +179,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 9.6)
 mesh = SubResource("Mesh_Viga")
 material_override = SubResource("Mat_Madera")
 
-[node name="PosteDiana1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.725, 8.32)
-mesh = SubResource("Mesh_Poste1")
-material_override = SubResource("Mat_Madera")
-
-[node name="PosteDiana2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 9.92)
-mesh = SubResource("Mesh_Poste2")
-material_override = SubResource("Mat_Madera")
-
-[node name="PosteDiana3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.525, 11.52)
-mesh = SubResource("Mesh_Poste3")
-material_override = SubResource("Mat_Madera")
-
 [node name="LuzEntrada" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 3.2)
 light_color = Color(1, 0.92, 0.8, 1)
@@ -216,10 +192,13 @@ light_energy = 2.0
 omni_range = 12.0
 
 [node name="DianaTutorial1" parent="." instance=ExtResource("2_diana")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.45, 8.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 7.2)
+altura_poste = 1.45
 
 [node name="DianaTutorial2" parent="." instance=ExtResource("2_diana")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 9.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
+altura_poste = 2.05
 
 [node name="DianaTutorial3" parent="." instance=ExtResource("2_diana")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3.05, 11.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 9.3)
+altura_poste = 2.85

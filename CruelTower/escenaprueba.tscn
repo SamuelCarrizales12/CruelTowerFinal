@@ -35,7 +35,7 @@ size = Vector3(6.206543, 4.5875244, 2.6524048)
 script = ExtResource("1_103w2")
 
 [node name="Node3D" parent="." unique_id=1787889576 instance=ExtResource("2_xf22r")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -3, 3.0845692, 3)
+transform = Transform3D(-0.2, 0, 0, 0, 0.2, 0, 0, 0, -0.2, -3, 3.0845692, 3)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1716030500]
 transform = Transform3D(-0.40467364, -0.5626635, -0.7208668, 0.49654013, -0.7971655, 0.34347463, -0.7679108, -0.21894419, 0.6019771, -5.778261, 0, 2.9671757)
@@ -128,10 +128,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6442976, 1.0197175, -55.756
 nombre_manada = "manada_2"
 
 [node name="PistolaRecogible" parent="." unique_id=1144396916 instance=ExtResource("4_stini")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5457257, 1.2722185, -1.9714211)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.32, 9.55)
 
 [node name="CajaMunicion" parent="." unique_id=1514964922 instance=ExtResource("5_r05mj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4720638, 0.19132137, -3.9600687)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.28, 9.55)
 
 [node name="Node3D2" type="Node3D" parent="." unique_id=1558447957]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.564873, 1.1826999, -12.016678)
