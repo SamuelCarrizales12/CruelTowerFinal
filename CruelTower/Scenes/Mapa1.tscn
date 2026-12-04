@@ -3377,39 +3377,6 @@ shape = SubResource("ConcavePolygonShape3D_ec375")
 
 [node name="Node3D4" type="Node3D" parent="." unique_id=999615629]
 
-[node name="Prop_MetalFence_Ornament2" type="Node3D" parent="." unique_id=1504305221]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0.162, 3)
-
-[node name="Prop_MetalFence_Ornament" type="MeshInstance3D" parent="Prop_MetalFence_Ornament2" unique_id=1816439457]
-mesh = SubResource("ArrayMesh_og47s")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Ornament" unique_id=452059409]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Ornament/StaticBody3D" unique_id=43503622]
-shape = SubResource("ConcavePolygonShape3D_od1el")
-
-[node name="Prop_MetalFence_Simple2" type="Node3D" parent="Prop_MetalFence_Ornament2" unique_id=202478189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
-
-[node name="Prop_MetalFence_Simple" type="MeshInstance3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Simple2" unique_id=1563050857]
-mesh = SubResource("ArrayMesh_x3bgt")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Simple2/Prop_MetalFence_Simple" unique_id=2138697614]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Simple2/Prop_MetalFence_Simple/StaticBody3D" unique_id=1212473404]
-shape = SubResource("ConcavePolygonShape3D_f1qfv")
-
-[node name="Prop_MetalFence_Simple2" type="Node3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Simple2" unique_id=1850441479]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-
-[node name="Prop_MetalFence_Simple" type="MeshInstance3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Simple2/Prop_MetalFence_Simple2" unique_id=970075436]
-mesh = SubResource("ArrayMesh_x3bgt")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Simple2/Prop_MetalFence_Simple2/Prop_MetalFence_Simple" unique_id=1249950271]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Prop_MetalFence_Ornament2/Prop_MetalFence_Simple2/Prop_MetalFence_Simple2/Prop_MetalFence_Simple/StaticBody3D" unique_id=2091501094]
-shape = SubResource("ConcavePolygonShape3D_dxrmt")
-
 [node name="Sin colisiones" type="Node3D" parent="." unique_id=1748386846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 

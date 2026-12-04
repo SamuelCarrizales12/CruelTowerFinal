@@ -19,8 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://b0j6kt2knuy8n" path="res://Recursos/Win5.png" id="16_kay2m"]
 [ext_resource type="Texture2D" uid="uid://oahnqnfno2ru" path="res://Recursos/Surprise.png" id="17_csh3u"]
 [ext_resource type="PackedScene" uid="uid://c_arma2_recogible" path="res://Scenes/arma2_recogible.tscn" id="18_arma2"]
-[ext_resource type="Script" path="res://Scripts/tutorial_tiro.gd" id="19_tut_tiro"]
-[ext_resource type="PackedScene" uid="uid://c_diana_tutorial" path="res://Scenes/diana_tutorial.tscn" id="20_diana"]
+[ext_resource type="PackedScene" uid="uid://c_campo_de_tiro" path="res://Scenes/campo_de_tiro.tscn" id="19_campo_tiro"]
 
 [sub_resource type="Environment" id="Environment_0kfr3"]
 ssao_radius = 0.48
@@ -183,17 +182,8 @@ transform = Transform3D(0.7494543, 0, -0.662056, 0, 1, 0, 0.662056, 0, 0.7494543
 [node name="Arma2Recogible" parent="." instance=ExtResource("18_arma2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 1.2, 23)
 
-[node name="TutorialTiro" type="Node3D" parent="."]
-script = ExtResource("19_tut_tiro")
-
-[node name="DianaTutorial1" parent="TutorialTiro" instance=ExtResource("20_diana")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.4, -6.5)
-
-[node name="DianaTutorial2" parent="TutorialTiro" instance=ExtResource("20_diana")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.8, -6.5)
-
-[node name="DianaTutorial3" parent="TutorialTiro" instance=ExtResource("20_diana")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.3, -9.8)
+[node name="TutorialTiro" parent="." instance=ExtResource("19_campo_tiro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 5)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=811154217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -77)
