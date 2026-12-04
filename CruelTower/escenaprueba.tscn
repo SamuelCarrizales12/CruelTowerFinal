@@ -137,44 +137,87 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.28, 9.55)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.564873, 1.1826999, -12.016678)
 
 [node name="ObjetoColeccionable" parent="Node3D2" unique_id=1144502354 instance=ExtResource("6_q2kgp")]
-nombre_objeto = "mona china 1"
+nombre_objeto = "Reliquia Inicio"
 imagen_objeto = ExtResource("7_14pon")
+nivel_altura = "N1"
+id_unico = "col_01_inicio"
 
 [node name="ObjetoColeccionable2" parent="Node3D2" unique_id=1965366986 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.079988, -0.96825695, -51.955795)
+nombre_objeto = "Reliquia Ala Oeste"
 imagen_objeto = ExtResource("16_kay2m")
+nivel_altura = "N1"
+id_unico = "col_02_oeste"
 
 [node name="ObjetoColeccionable3" parent="Node3D2" unique_id=353127902 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.477562, -0.6802833, 34.757744)
+nombre_objeto = "Reliquia Pasillo Sur"
 imagen_objeto = ExtResource("17_csh3u")
+nivel_altura = "N1"
+id_unico = "col_03_sur"
 
 [node name="ObjetoColeccionable4" parent="Node3D2" unique_id=1221343386 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.081726, -1.0100813, 14.795595)
+nombre_objeto = "Reliquia Patio Sur"
 imagen_objeto = ExtResource("7_14pon")
+nivel_altura = "N1"
+id_unico = "col_04_patio_sur"
 
 [node name="ObjetoColeccionable5" parent="Node3D2" unique_id=910388369 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.15844, -1.0182631, -41.141598)
+nombre_objeto = "Reliquia Centro"
 imagen_objeto = ExtResource("7_14pon")
+nivel_altura = "N1"
+id_unico = "col_05_centro"
 
 [node name="ObjetoColeccionable6" parent="Node3D2" unique_id=245887149 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.116573, 1.7563426, -63.77913)
+nombre_objeto = "Reliquia Cornisa"
 imagen_objeto = ExtResource("7_14pon")
+nivel_altura = "N2"
+id_unico = "col_06_cornisa"
 
 [node name="ObjetoColeccionable7" parent="Node3D2" unique_id=637896184 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.0527, 12.094108, -84.87379)
+nombre_objeto = "Reliquia Cima Torre"
 imagen_objeto = ExtResource("7_14pon")
+nivel_altura = "N3"
+id_unico = "col_07_cima"
 
 [node name="ObjetoColeccionable8" parent="Node3D2" unique_id=1663835708 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.893456, 4.8273, -96.46852)
+nombre_objeto = "Reliquia Vigas Altas"
 imagen_objeto = ExtResource("17_csh3u")
+nivel_altura = "N3"
+id_unico = "col_08_vigas"
 
 [node name="ObjetoColeccionable9" parent="Node3D2" unique_id=1312920011 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.55697, 2.0316586, -95.08698)
+nombre_objeto = "Reliquia Galería Este"
 imagen_objeto = ExtResource("7_14pon")
+nivel_altura = "N2"
+id_unico = "col_09_galeria"
 
 [node name="ObjetoColeccionable10" parent="Node3D2" unique_id=1032713864 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.417549, 7.8323584, -106.59078)
+nombre_objeto = "Reliquia Pasillo Alto"
 imagen_objeto = ExtResource("16_kay2m")
+nivel_altura = "N3"
+id_unico = "col_10_pasillo_alto"
+
+[node name="ObjetoColeccionable11" parent="Node3D2" instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.664873, 0.1373, 20.416678)
+nombre_objeto = "Reliquia Tiro (Baja)"
+imagen_objeto = ExtResource("16_kay2m")
+nivel_altura = "N1"
+id_unico = "col_11_tiro_n1"
+
+[node name="ObjetoColeccionable12" parent="Node3D2" instance=ExtResource("6_q2kgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.764873, 2.9673, 25.516678)
+nombre_objeto = "Reliquia Tiro (Alta)"
+imagen_objeto = ExtResource("17_csh3u")
+nivel_altura = "N2"
+id_unico = "col_12_tiro_n2"
 
 [node name="Botiquin" parent="." unique_id=1130389143 instance=ExtResource("8_q2kgp")]
 transform = Transform3D(0.7494543, 0, -0.662056, 0, 1, 0, 0.662056, 0, 0.7494543, 0.3175189, 0.13400006, -9.432624)

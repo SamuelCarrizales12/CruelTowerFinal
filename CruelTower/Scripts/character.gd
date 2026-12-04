@@ -59,6 +59,7 @@ var arma_actual := 0 # 0 = ninguna, 1 = Arma 1, 2 = Arma 2
 @onready var barra_vida = $CanvasLayer/BarraVida
 var _label_aviso_hud: Label = null
 var _timer_aviso_hud: float = 0.0
+var _label_coleccionables: Label = null
 
 var municion_actual := 12
 var tamano_cargador := 12
@@ -85,7 +86,12 @@ func _ready():
 	
 	# HUD anclado a las esquinas + controles táctiles (solo se muestran si corresponde)
 	_crear_label_aviso_hud()
+	_crear_label_coleccionables()
 	_acomodar_hud()
+	if has_node("/root/EstadoNivel"):
+		EstadoNivel.progreso_actualizado.connect(_on_progreso_nivel_actualizado)
+		EstadoNivel.nivel_reiniciado.connect(func(_n): call_deferred("_actualizar_hud_coleccionables"))
+		call_deferred("_actualizar_hud_coleccionables")
 	Controles.ajustes_cambiados.connect(_acomodar_hud)
 	get_viewport().size_changed.connect(_acomodar_hud)
 	var tactil = TOUCH_CONTROLS.new()
@@ -124,6 +130,17 @@ func _acomodar_hud() -> void:
 		_label_aviso_hud.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_KEEP_SIZE)
 		_label_aviso_hud.size = Vector2(minf(vp.x - 80.0, 760.0), 56.0)
 		_label_aviso_hud.position = Vector2((vp.x - _label_aviso_hud.size.x) * 0.5, m.y + 28.0)
+
+	if _label_coleccionables != null:
+		_label_coleccionables.size = Vector2(240.0, 28.0)
+		if Controles.es_tactil():
+			_label_coleccionables.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_KEEP_SIZE)
+			_label_coleccionables.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_label_coleccionables.position = Vector2(m.x + 24.0, m.y + 24.0 + barra_vida.size.y + 48.0)
+		else:
+			_label_coleccionables.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_KEEP_SIZE)
+			_label_coleccionables.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			_label_coleccionables.position = Vector2(vp.x - m.z - 264.0, m.y + 24.0)
 
 func _unhandled_input(event):
 	# En modo táctil el sistema inventa movimientos de mouse al tocar: se ignoran
@@ -476,6 +493,39 @@ func mostrar_aviso_hud(texto: String, duracion: float = 3.0) -> void:
 	_label_aviso_hud.text = texto
 	_label_aviso_hud.visible = true
 	_timer_aviso_hud = maxf(duracion, 0.5)
+
+func _crear_label_coleccionables() -> void:
+	var canvas := get_node_or_null("CanvasLayer")
+	if canvas == null or _label_coleccionables != null:
+		return
+	_label_coleccionables = Label.new()
+	_label_coleccionables.name = "TextoColeccionables"
+	_label_coleccionables.add_theme_font_size_override("font_size", 16)
+	_label_coleccionables.add_theme_color_override("font_color", Color(0.95, 0.93, 0.86, 1.0))
+	_label_coleccionables.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.04, 1.0))
+	_label_coleccionables.add_theme_constant_override("outline_size", 5)
+	_label_coleccionables.text = "Coleccionables: 0 / 0"
+	canvas.add_child(_label_coleccionables)
+
+func _on_progreso_nivel_actualizado(resumen: Dictionary) -> void:
+	_actualizar_hud_coleccionables(resumen)
+
+func _actualizar_hud_coleccionables(resumen: Dictionary = {}) -> void:
+	if _label_coleccionables == null:
+		return
+	var datos := resumen
+	if datos.is_empty() and has_node("/root/EstadoNivel"):
+		datos = EstadoNivel.obtener_resumen()
+	if datos.is_empty():
+		return
+	var rec: int = int(datos.get("coleccionables_recogidos", 0))
+	var tot: int = int(datos.get("total_coleccionables", 0))
+	_label_coleccionables.visible = tot > 0
+	_label_coleccionables.text = "Coleccionables: %d / %d" % [rec, tot]
+	if tot > 0 and rec >= tot:
+		_label_coleccionables.add_theme_color_override("font_color", Color(1.0, 0.88, 0.35, 1.0))
+	else:
+		_label_coleccionables.add_theme_color_override("font_color", Color(0.95, 0.93, 0.86, 1.0))
 
 func curar(cantidad: int):
 	Telemetria.evento("heal", {"amount": cantidad})
