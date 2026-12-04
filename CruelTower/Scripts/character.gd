@@ -333,6 +333,8 @@ func disparar():
 
 	municion_actual -= 1
 	Telemetria.evento("shot", {"ammo": municion_actual, "weapon": tipo_arma})
+	if has_node("/root/EventosSonido"):
+		get_node("/root/EventosSonido").emitir_ruido(global_position, 14.0)
 	Controles.vibrar(Controles.VIB_CORTA)
 	esta_disparando = true
 	
@@ -396,8 +398,13 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3 = Vector3.ZERO, _ata
 	
 	# --- TELEMETRÍA: quién nos golpeó ---
 	var fuente := "desconocido"
-	if _atacante != null and _atacante.get("nombre_manada") != null:
-		fuente = str(_atacante.get("nombre_manada"))
+	if _atacante != null:
+		if _atacante.get("nombre_manada") != null:
+			fuente = str(_atacante.get("nombre_manada"))
+		elif _atacante.get("grupo_alerta") != null:
+			fuente = str(_atacante.get("grupo_alerta"))
+		else:
+			fuente = _atacante.name
 	Telemetria.evento("damage_taken", {"amount": cantidad, "hp": salud_actual, "source": fuente})
 	
 	if direccion_impacto != Vector3.ZERO:

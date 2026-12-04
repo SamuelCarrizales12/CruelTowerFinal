@@ -68,6 +68,8 @@ func _configurar_animaciones() -> void:
 func reproducir(nombre_logico: String, velocidad: float = 1.0) -> void:
 	if not _anim_player:
 		return
+	if animacion_actual == nombre_logico and nombre_logico in ["idle", "caminar", "correr"] and _anim_player.is_playing():
+		return
 		
 	var clip_real: String = ""
 	if mapa_animaciones.has(nombre_logico) and mapa_animaciones[nombre_logico] != "":

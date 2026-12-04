@@ -44,6 +44,7 @@ enum SubfaseTrepar {
 @export_group("Percepción")
 @export var rango_vision: float = 12.0
 @export var angulo_vision: float = 90.0  # Cono de visión en grados
+@export var rango_deteccion_cercana: float = 5.5  # Detección 360° a corta distancia con línea de visión
 @export var rango_oido: float = 8.0
 @export var altura_ojos: float = 0.8
 @export var mascara_vision: int = 3  # Capa 1 (Paredes/Entorno) + Capa 2 (Jugador)
@@ -87,6 +88,7 @@ enum SubfaseTrepar {
 
 @export_group("Animación")
 @export var animaciones_reales: bool = false
+@export var orientacion_inicial_grados: float = 0.0
 
 @export_group("Depuración")
 @export var mostrar_debug: bool = true
@@ -175,6 +177,8 @@ func _ready() -> void:
 	if _visual:
 		_visual_pos_base = _visual.position
 		_visual_scale_base = _visual.scale
+		if not is_zero_approx(orientacion_inicial_grados):
+			_visual.rotation.y += deg_to_rad(orientacion_inicial_grados)
 
 	_colision = get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if not _colision:
@@ -530,7 +534,8 @@ func _proceso_persecucion(delta: float) -> void:
 					cambiar_estado(Estado.TREPANDO)
 					return
 
-		var diff = _jugador.global_position - global_position
+		var pos_obj_j: Vector3 = _obtener_posicion_jugador()
+		var diff = pos_obj_j - global_position
 		var dist_h = Vector2(diff.x, diff.z).length()
 
 		if dist_h <= distancia_ataque and _timer_cooldown_ataque <= 0.0:
@@ -539,12 +544,12 @@ func _proceso_persecucion(delta: float) -> void:
 		elif dist_h <= distancia_contacto:
 			if _nav:
 				_nav.detener()
-			_mirar_hacia(_jugador.global_position)
+			_mirar_hacia(pos_obj_j)
 			_reproducir_animacion("idle")
 			jugador_alcanzado.emit()
 		else:
 			if _nav:
-				_nav.ir_a(_jugador.global_position)
+				_nav.ir_a(pos_obj_j)
 			_reproducir_animacion("correr")
 	else:
 		cambiar_estado(Estado.BUSQUEDA)
@@ -738,7 +743,7 @@ func _ejecutar_golpe() -> void:
 
 	var acerto: bool = false
 	if _jugador and is_instance_valid(_jugador) and not _jugador_esta_muerto():
-		var diff = _jugador.global_position - global_position
+		var diff = _obtener_posicion_jugador() - global_position
 		var dist_3d = diff.length()
 		var esta_en_superficie = _mov_sup and _mov_sup.trepando
 
@@ -748,7 +753,9 @@ func _ejecutar_golpe() -> void:
 			if dist_h <= alcance_golpe and diff_y <= 3.5:
 				var frente = _get_frente_visual()
 				var dir_h = Vector3(diff.x, 0.0, diff.z)
-				if dir_h.length_squared() > 0.001:
+				if dir_h.length_squared() <= 0.001 or dist_h <= distancia_ataque * 0.75:
+					acerto = true
+				else:
 					dir_h = dir_h.normalized()
 					var frente_h = Vector3(frente.x, 0.0, frente.z).normalized()
 					var ang = rad_to_deg(frente_h.angle_to(dir_h))
@@ -860,35 +867,36 @@ func _verificar_vision() -> bool:
 	var up_actual = _mov_sup.normal_superficie if (_mov_sup and _mov_sup.trepando) else global_transform.basis.y.normalized()
 	var frente_actual = _get_frente_visual()
 	var pos_ojos = global_position + up_actual * altura_ojos
-	var pos_jugador = _jugador.global_position + Vector3(0.0, 0.8, 0.0)
+	var pos_jugador = _obtener_posicion_jugador()
 	var dist = pos_ojos.distance_to(pos_jugador)
 
 	# 1. Rango de distancia
 	if dist > rango_vision:
 		return false
 
-	# 2. Cono de visión
+	# 2. Cono de visión (a muy corta distancia detecta en 360° si no hay pared de por medio)
 	var esta_en_superficie = _mov_sup and _mov_sup.trepando
-	if not esta_en_superficie:
-		var dir_h = (pos_jugador - pos_ojos)
-		dir_h.y = 0.0
-		if dir_h.length_squared() > 0.001:
-			dir_h = dir_h.normalized()
-			var frente_h = Vector3(frente_actual.x, 0.0, frente_actual.z).normalized()
-			var angulo = rad_to_deg(frente_h.angle_to(dir_h))
-			if angulo > (angulo_vision / 2.0):
+	if dist > rango_deteccion_cercana:
+		if not esta_en_superficie:
+			var dir_h = (pos_jugador - pos_ojos)
+			dir_h.y = 0.0
+			if dir_h.length_squared() > 0.001:
+				dir_h = dir_h.normalized()
+				var frente_h = Vector3(frente_actual.x, 0.0, frente_actual.z).normalized()
+				var angulo = rad_to_deg(frente_h.angle_to(dir_h))
+				if angulo > (angulo_vision / 2.0):
+					return false
+		else:
+			var dir_3d = (pos_jugador - pos_ojos).normalized()
+			var dir_cono = frente_actual.normalized()
+
+			# Si está en el techo (normal apuntando hacia abajo), el cono enfoca hacia la habitación
+			if up_actual.y < -0.65:
+				dir_cono = (frente_actual + up_actual * 1.3).normalized()
+
+			var angulo_3d = rad_to_deg(dir_cono.angle_to(dir_3d))
+			if angulo_3d > (angulo_vision / 2.0):
 				return false
-	else:
-		var dir_3d = (pos_jugador - pos_ojos).normalized()
-		var dir_cono = frente_actual.normalized()
-
-		# Si está en el techo (normal apuntando hacia abajo), el cono enfoca hacia la habitación
-		if up_actual.y < -0.65:
-			dir_cono = (frente_actual + up_actual * 1.3).normalized()
-
-		var angulo_3d = rad_to_deg(dir_cono.angle_to(dir_3d))
-		if angulo_3d > (angulo_vision / 2.0):
-			return false
 
 	# 3. Raycast de oclusión
 	var space = get_world_3d().direct_space_state
@@ -1270,13 +1278,24 @@ func _investigar_siguiente_punto_busqueda() -> void:
 	var offset = Vector3(randf_range(-4.5, 4.5), 0.0, randf_range(-4.5, 4.5))
 	var punto_candidato = _ultima_posicion_jugador + offset
 	var punto_nav = NavigationServer3D.map_get_closest_point(nav_map, punto_candidato)
+	if punto_nav == Vector3.ZERO and punto_candidato.length_squared() > 4.0:
+		punto_nav = punto_candidato
 	_nav.ir_a(punto_nav)
+
+
+func _obtener_posicion_jugador() -> Vector3:
+	if not _jugador or not is_instance_valid(_jugador):
+		return Vector3.ZERO
+	var col := _jugador.get_node_or_null("CollisionShape3D") as Node3D
+	if col != null:
+		return col.global_position
+	return _jugador.global_position + Vector3(0.0, 0.8, 0.0)
 
 
 func _orientar_ataque_hacia_jugador() -> void:
 	if not _jugador or not is_instance_valid(_jugador):
 		return
-	var dir_j = (_jugador.global_position - global_position)
+	var dir_j = (_obtener_posicion_jugador() - global_position)
 	var esta_en_superficie = _mov_sup and _mov_sup.trepando
 
 	if not esta_en_superficie:

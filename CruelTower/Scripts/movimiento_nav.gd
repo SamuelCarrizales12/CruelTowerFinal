@@ -14,6 +14,8 @@ signal sin_camino
 @export var vuela: bool = false
 @export var tiempo_recalculo: float = 0.25
 @export var offset_rotacion_y: float = 0.0
+@export var usar_fallback_directo: bool = true
+@export var radio_separacion: float = 0.95
 
 var _padre: CharacterBody3D
 var _visual: Node3D
@@ -67,30 +69,43 @@ func _physics_process(delta: float) -> void:
 		if target_position.distance_to(_posicion_solicitada) > 0.05:
 			_asignar_target(_posicion_solicitada)
 
-	# Verificar si hay ruta válida y si el objetivo es alcanzable
-	if not is_target_reachable() or get_current_navigation_path().is_empty():
+	# Verificar si hay ruta válida en NavigationMesh; si no existe NavMesh en el mapa,
+	# usar movimiento directo con separación para que el enemigo persiga y ataque igual.
+	var hay_ruta_nav: bool = is_target_reachable() and not get_current_navigation_path().is_empty()
+	var pos_actual: Vector3 = _padre.global_position
+	var siguiente_pos: Vector3
+
+	if hay_ruta_nav:
+		_sin_camino_emitido = false
+		if is_navigation_finished():
+			_frenar_horizontal()
+			_padre.move_and_slide()
+			if not _ha_llegado:
+				_ha_llegado = true
+				_activo = false
+				destino_alcanzado.emit()
+			return
+		siguiente_pos = get_next_path_position()
+	elif usar_fallback_directo:
+		_sin_camino_emitido = false
+		var diff_directo: Vector3 = _posicion_solicitada - pos_actual
+		var dist_directa: float = diff_directo.length() if vuela else Vector2(diff_directo.x, diff_directo.z).length()
+		if dist_directa <= target_desired_distance:
+			_frenar_horizontal()
+			_padre.move_and_slide()
+			if not _ha_llegado:
+				_ha_llegado = true
+				_activo = false
+				destino_alcanzado.emit()
+			return
+		siguiente_pos = _posicion_solicitada
+	else:
 		_frenar_horizontal()
 		_padre.move_and_slide()
 		if not _sin_camino_emitido:
 			_sin_camino_emitido = true
 			sin_camino.emit()
 		return
-	else:
-		_sin_camino_emitido = false
-
-	# Verificar si se llegó al destino final
-	if is_navigation_finished():
-		_frenar_horizontal()
-		_padre.move_and_slide()
-		if not _ha_llegado:
-			_ha_llegado = true
-			_activo = false
-			destino_alcanzado.emit()
-		return
-
-	# Obtener siguiente punto en la ruta
-	var siguiente_pos: Vector3 = get_next_path_position()
-	var pos_actual: Vector3 = _padre.global_position
 
 	var dir: Vector3
 	if vuela:
@@ -99,9 +114,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		dir = (siguiente_pos - pos_actual)
 		dir.y = 0.0
-		dir = dir.normalized()
-		_padre.velocity.x = dir.x * velocidad
-		_padre.velocity.z = dir.z * velocidad
+		if dir.length_squared() > 0.0001:
+			dir = dir.normalized()
+		var sep: Vector3 = _calcular_separacion_hermanos()
+		var dir_final: Vector3 = dir + sep * 0.65
+		dir_final.y = 0.0
+		if dir_final.length_squared() > 0.0001:
+			dir_final = dir_final.normalized()
+		_padre.velocity.x = dir_final.x * velocidad
+		_padre.velocity.z = dir_final.z * velocidad
 
 	_padre.move_and_slide()
 
@@ -132,7 +153,32 @@ func detener() -> void:
 
 
 func esta_en_destino() -> bool:
-	return _ha_llegado or is_navigation_finished()
+	if _ha_llegado:
+		return true
+	if is_target_reachable() and not get_current_navigation_path().is_empty():
+		return is_navigation_finished()
+	if usar_fallback_directo and _padre:
+		var diff: Vector3 = _posicion_solicitada - _padre.global_position
+		var dist: float = diff.length() if vuela else Vector2(diff.x, diff.z).length()
+		return dist <= target_desired_distance
+	return is_navigation_finished()
+
+
+func _calcular_separacion_hermanos() -> Vector3:
+	if not _padre or radio_separacion <= 0.0:
+		return Vector3.ZERO
+	var empuje := Vector3.ZERO
+	var pos: Vector3 = _padre.global_position
+	for e in get_tree().get_nodes_in_group("enemigos"):
+		if e == _padre or not is_instance_valid(e) or not (e is Node3D):
+			continue
+		var diff: Vector3 = pos - (e as Node3D).global_position
+		diff.y = 0.0
+		var d_sq: float = diff.length_squared()
+		if d_sq > 0.0001 and d_sq < radio_separacion * radio_separacion:
+			var d: float = sqrt(d_sq)
+			empuje += (diff / d) * ((radio_separacion - d) / radio_separacion)
+	return empuje
 
 
 func _asignar_target(pos: Vector3) -> void:
