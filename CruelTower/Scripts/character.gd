@@ -13,6 +13,11 @@ const BUFFER_TIME = 0.12         # segundos que se recuerda un botón presionado
 
 const TOUCH_CONTROLS = preload("res://Scripts/TouchControls.gd")
 
+@export var ruta_menu_inicio: String = "res://Menu Inicio.tscn"
+@export var altura_muerte_y: float = -20.0
+@export var total_coleccionables_hud: int = 0
+@export var tiene_pistola: bool = false
+
 @onready var cabeza: Node3D = $blockbench_export/Waist/Head2
 @onready var pivot: Node3D = $blockbench_export/Waist/Head2/CameraPivot
 @onready var spring_arm: SpringArm3D = $blockbench_export/Waist/Head2/CameraPivot/SpringArm3D
@@ -27,7 +32,6 @@ var esta_disparando := false
 var cabeza_bloqueada := false
 var tiempo_paso := 0.0
 
-var tiene_pistola := false
 @onready var texto_interaccion = $CanvasLayer/Label
 @onready var texto_municion = $CanvasLayer/TextoMunicion
 @onready var barra_vida = $CanvasLayer/BarraVida
@@ -44,17 +48,24 @@ var salud_actual := 100
 var vector_retroceso := Vector3.ZERO
 
 var coleccionables_obtenidos := []
-@export var total_coleccionables_hud: int = 0
 var esta_muerto := false
 
+var _posicion_inicio: Vector3 = Vector3.ZERO
+var _pantalla_game_over: CanvasLayer = null
 var _coyote := 0.0
 var _buffer_salto := 0.0
 var _buffer_disparo := 0.0
 
 func _ready():
+	_posicion_inicio = global_position
 	Controles.aplicar_modo_mouse()
 	barra_vida.max_value = salud_maxima
 	barra_vida.value = salud_actual
+	if is_instance_valid(mirilla):
+		mirilla.visible = true
+	if is_instance_valid(raycast):
+		raycast.enabled = true
+		raycast.add_exception(self)
 	if mensaje_recarga != null:
 		mensaje_recarga.visible = false
 	if texto_objetivo != null:
@@ -72,6 +83,9 @@ func _ready():
 	add_to_group("jugador")
 	Telemetria.iniciar_run(self, str(SaveLoad.contents_to_save.get("level_name", "Nivel 1")))
 	call_deferred("_inicializar_meta_coleccionables")
+
+func equipar_pistola() -> void:
+	tiene_pistola = true
 
 func _inicializar_meta_coleccionables() -> void:
 	if total_coleccionables_hud <= 0:
@@ -122,11 +136,15 @@ func _acomodar_hud() -> void:
 		texto_municion.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_KEEP_SIZE, 30)
 
 func _unhandled_input(event):
+	if esta_muerto:
+		return
 	# En modo táctil el sistema inventa movimientos de mouse al tocar: se ignoran
 	if event is InputEventMouseMotion and not Controles.es_tactil():
 		_rotar_camara(event.relative, MOUSE_SENSITIVITY)
 
 func _on_touch_mirar(relativo: Vector2) -> void:
+	if esta_muerto:
+		return
 	_rotar_camara(relativo, SENS_TACTIL)
 
 func _rotar_camara(relativo: Vector2, sensibilidad: float) -> void:
@@ -142,7 +160,7 @@ func _physics_process(delta: float) -> void:
 
 	# Cámara con el stick derecho del gamepad
 	var mirar_pad := Input.get_vector("mirar_izquierda", "mirar_derecha", "mirar_arriba", "mirar_abajo")
-	if mirar_pad != Vector2.ZERO:
+	if not esta_muerto and mirar_pad != Vector2.ZERO:
 		_rotar_camara(mirar_pad * VEL_MIRAR_PAD * delta, MOUSE_SENSITIVITY)
 
 	# --- Coyote time e input buffering ---
@@ -152,9 +170,9 @@ func _physics_process(delta: float) -> void:
 		_coyote = maxf(_coyote - delta, 0.0)
 	_buffer_salto = maxf(_buffer_salto - delta, 0.0)
 	_buffer_disparo = maxf(_buffer_disparo - delta, 0.0)
-	if Input.is_action_just_pressed("saltar"):
+	if not esta_muerto and Input.is_action_just_pressed("saltar"):
 		_buffer_salto = BUFFER_TIME
-	if Input.is_action_just_pressed("disparar") and tiene_pistola:
+	if not esta_muerto and Input.is_action_just_pressed("disparar") and tiene_pistola:
 		_buffer_disparo = BUFFER_TIME
 
 	if not esta_muerto:
@@ -217,16 +235,18 @@ func _physics_process(delta: float) -> void:
 		velocity.z = lerp(velocity.z, 0.0, 8.0 * delta)
 		
 	# --- LÓGICA DE COLOR DE LA MIRA Y TEXTO DE INTERACCIÓN ---
-	if raycast.is_colliding():
-		var objetivo_mirado = raycast.get_collider()
-		if is_instance_valid(objetivo_mirado):
-			if objetivo_mirado.has_method("recibir_dano") or objetivo_mirado.has_method("alertar"):
-				mirilla.color = Color(0.714, 0.0, 0.157, 1.0) 
+	if not esta_muerto:
+		raycast.force_raycast_update()
+		if raycast.is_colliding():
+			var objetivo_mirado = raycast.get_collider()
+			var receptor_dano := _obtener_receptor_dano(objetivo_mirado)
+			if receptor_dano != null or (is_instance_valid(objetivo_mirado) and objetivo_mirado.has_method("alertar")):
+				mirilla.color = Color(0.714, 0.0, 0.157, 1.0)
 				texto_interaccion.visible = false
-			elif objetivo_mirado.has_method("recoger"):
+			elif is_instance_valid(objetivo_mirado) and objetivo_mirado.has_method("recoger"):
 				var distancia = global_position.distance_to(objetivo_mirado.global_position)
 				if distancia <= 3.0:
-					mirilla.color = Color(1, 1, 1) 
+					mirilla.color = Color(1, 1, 1)
 					texto_interaccion.visible = true
 					if Controles.es_tactil():
 						texto_interaccion.text = "Toca [ E ] para interactuar"
@@ -236,7 +256,7 @@ func _physics_process(delta: float) -> void:
 					mirilla.color = Color(1, 1, 1)
 					texto_interaccion.visible = false
 			else:
-				mirilla.color = Color(1, 1, 1) 
+				mirilla.color = Color(1, 1, 1)
 				texto_interaccion.visible = false
 		else:
 			mirilla.color = Color(1, 1, 1)
@@ -253,6 +273,9 @@ func _physics_process(delta: float) -> void:
 		vector_retroceso = Vector3.ZERO
 		
 	move_and_slide()
+
+	if not esta_muerto and global_position.y < altura_muerte_y:
+		_morir_por_caida()
 	
 	if tiene_pistola:
 		texto_municion.visible = true
@@ -260,8 +283,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		texto_municion.visible = false
 
+func _obtener_receptor_dano(objetivo: Object) -> Node:
+	if not is_instance_valid(objetivo):
+		return null
+	if objetivo.has_method("recibir_dano"):
+		return objetivo as Node
+	if objetivo is Node and objetivo.get_parent() != null and objetivo.get_parent().has_method("recibir_dano"):
+		return objetivo.get_parent()
+	return null
+
 func disparar():
-	if cabeza_bloqueada or esta_disparando:
+	if esta_muerto or cabeza_bloqueada or esta_disparando:
 		return
 
 	if municion_actual <= 0:
@@ -301,9 +333,12 @@ func disparar():
 	
 	if raycast.is_colliding():
 		var objetivo = raycast.get_collider()
-		if is_instance_valid(objetivo) and objetivo.has_method("recibir_dano"):
-			var direccion_tiro = global_position.direction_to(objetivo.global_position)
-			objetivo.recibir_dano(35, direccion_tiro, self)
+		var receptor := _obtener_receptor_dano(objetivo)
+		if receptor != null:
+			var direccion_tiro := Vector3.ZERO
+			if receptor is Node3D:
+				direccion_tiro = global_position.direction_to(receptor.global_position)
+			receptor.recibir_dano(35, direccion_tiro, self)
 		
 	var z_previa: float = camara.position.z
 	var tween = create_tween()
@@ -315,7 +350,7 @@ func disparar():
 	)
 
 func recargar():
-	if municion_actual == tamano_cargador or municion_reserva <= 0:
+	if esta_muerto or municion_actual == tamano_cargador or municion_reserva <= 0:
 		return
 	
 	recargando = true
@@ -359,9 +394,101 @@ func recibir_dano(cantidad: int, direccion_impacto: Vector3 = Vector3.ZERO, _ata
 	if salud_actual <= 0:
 		print("¡ESTÁS MUERTO!")
 		esta_muerto = true
+		cabeza_bloqueada = true
 		Telemetria.muerte(fuente)
+		_mostrar_pantalla_game_over()
+
+func _morir_por_caida() -> void:
+	if esta_muerto:
+		return
+	salud_actual = 0
+	barra_vida.value = 0
+	esta_muerto = true
+	cabeza_bloqueada = true
+	velocity = Vector3.ZERO
+	Telemetria.muerte("caida_mapa")
+	_mostrar_pantalla_game_over()
+
+func _mostrar_pantalla_game_over() -> void:
+	if _pantalla_game_over != null and is_instance_valid(_pantalla_game_over):
+		return
+
+	if is_instance_valid(mirilla):
+		mirilla.visible = false
+	texto_interaccion.visible = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+	var layer := CanvasLayer.new()
+	layer.name = "PantallaGameOver"
+	layer.layer = 110
+	_pantalla_game_over = layer
+
+	var fondo := ColorRect.new()
+	fondo.color = Color(0.08, 0.02, 0.03, 0.92)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(fondo)
+
+	var centro := CenterContainer.new()
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(centro)
+
+	var vbox := VBoxContainer.new()
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 20)
+	centro.add_child(vbox)
+
+	var lbl_titulo := Label.new()
+	lbl_titulo.text = "GAME OVER"
+	lbl_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_titulo.add_theme_font_size_override("font_size", 48)
+	lbl_titulo.add_theme_color_override("font_color", Color(0.95, 0.25, 0.3, 1.0))
+	vbox.add_child(lbl_titulo)
+
+	var hbox_botones := HBoxContainer.new()
+	hbox_botones.alignment = BoxContainer.ALIGNMENT_CENTER
+	hbox_botones.add_theme_constant_override("separation", 18)
+	vbox.add_child(hbox_botones)
+
+	var btn_reaparecer := Button.new()
+	btn_reaparecer.text = "Reaparecer"
+	btn_reaparecer.add_theme_font_size_override("font_size", 22)
+	btn_reaparecer.pressed.connect(_reaparecer_en_inicio)
+	hbox_botones.add_child(btn_reaparecer)
+
+	var btn_menu := Button.new()
+	btn_menu.text = "Menú Inicio"
+	btn_menu.add_theme_font_size_override("font_size", 22)
+	btn_menu.pressed.connect(func():
+		if ResourceLoader.exists(ruta_menu_inicio):
+			get_tree().change_scene_to_file(ruta_menu_inicio)
+		else:
+			push_warning("No se encontró la escena: " + ruta_menu_inicio)
+	)
+	hbox_botones.add_child(btn_menu)
+
+	get_tree().current_scene.add_child(layer)
+
+func _reaparecer_en_inicio() -> void:
+	if is_instance_valid(_pantalla_game_over):
+		_pantalla_game_over.queue_free()
+	_pantalla_game_over = null
+
+	global_position = _posicion_inicio
+	velocity = Vector3.ZERO
+	vector_retroceso = Vector3.ZERO
+	salud_actual = salud_maxima
+	barra_vida.value = salud_actual
+	esta_muerto = false
+	cabeza_bloqueada = false
+	esta_disparando = false
+	recargando = false
+	if is_instance_valid(mirilla):
+		mirilla.visible = true
+	Controles.aplicar_modo_mouse()
 
 func curar(cantidad: int):
+	if esta_muerto:
+		return
 	Telemetria.evento("heal", {"amount": cantidad})
 	Controles.vibrar(Controles.VIB_CORTA)
 	salud_actual += cantidad

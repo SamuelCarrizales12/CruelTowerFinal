@@ -209,7 +209,7 @@ alignment = 1
 [node name="TitleLabel" type="Label" parent="MainLayout/CenterContainer/MenuPanel/CardMargin/MenuVBox/TitleContainer" unique_id=1029384773]
 unique_name_in_owner = true
 layout_mode = 2
-text = "CRUEL TOWER"
+text = "Who place"
 label_settings = SubResource("LabelSettings_title")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -288,7 +288,7 @@ size_flags_vertical = 8
 
 [node name="VersionLabel" type="Label" parent="MainLayout/FooterHBox" unique_id=1029384778]
 layout_mode = 2
-text = "Cruel Tower v1.0.0"
+text = "mi primer juego wo"
 label_settings = SubResource("LabelSettings_footer")
 
 [node name="Spacer" type="Control" parent="MainLayout/FooterHBox" unique_id=1029384779]
@@ -297,7 +297,7 @@ size_flags_horizontal = 3
 
 [node name="EditionLabel" type="Label" parent="MainLayout/FooterHBox" unique_id=1029384780]
 layout_mode = 2
-text = "Dark Fantasy Edition"
+text = "Version 1.0"
 label_settings = SubResource("LabelSettings_footer")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=535648756]

@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://c3u438pnauiuo" path="res://Scenes/caja_municion.tscn" id="5_r05mj"]
 [ext_resource type="PackedScene" uid="uid://bfyywu5b1345h" path="res://Scenes/objeto_coleccionable.tscn" id="6_q2kgp"]
 [ext_resource type="Texture2D" uid="uid://be5hd0qkh0nvn" path="res://Recursos/Scary2.png" id="7_14pon"]
-[ext_resource type="PackedScene" uid="uid://dpovrp3x37vd5" path="res://botiquin.tscn" id="8_q2kgp"]
 [ext_resource type="PackedScene" uid="uid://c7byda4e5pgle" path="res://Scenes/mapa2.tscn" id="9_14pon"]
 [ext_resource type="PackedScene" uid="uid://cubwlmat42i0e" path="res://Scenes/open.tscn" id="11_f6jjw"]
 [ext_resource type="PackedScene" uid="uid://pnpvgp1yctij" path="res://Scenes/pasillo1.tscn" id="12_1dwpp"]
@@ -20,10 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://oahnqnfno2ru" path="res://Recursos/Surprise.png" id="17_csh3u"]
 [ext_resource type="Script" uid="uid://d252nie5ukylm" path="res://circulorecoleccio.gd" id="19_u83vv"]
 [ext_resource type="Texture2D" uid="uid://c5vy6kd18nn5s" path="res://Recursos/PlayerUpBase.png" id="20_pl2g1"]
+[ext_resource type="PackedScene" uid="uid://d2dj307ft1e2x" path="res://Scenes/fin.tscn" id="21_pl2g1"]
 
 [sub_resource type="Environment" id="Environment_0kfr3"]
 ssao_radius = 0.48
 ssao_intensity = 2.62
+fog_enabled = true
 fog_light_energy = 0.72
 fog_density = 0.1681
 fog_height_density = -0.3371
@@ -121,9 +122,6 @@ imagen_objeto = ExtResource("7_14pon")
 [node name="ObjetoColeccionable10" parent="coleccionables" unique_id=1032713864 instance=ExtResource("6_q2kgp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.417549, 7.8323584, -106.59078)
 imagen_objeto = ExtResource("16_kay2m")
-
-[node name="Botiquin" parent="." unique_id=1130389143 instance=ExtResource("8_q2kgp")]
-transform = Transform3D(0.7494543, 0, -0.662056, 0, 1, 0, 0.662056, 0, 0.7494543, 0.3175189, 0.13400006, -9.432624)
 
 [node name="enemigosmanda1" type="Node3D" parent="." unique_id=1786918141]
 
@@ -257,7 +255,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.61935, 1.9072022, -91.118
 nombre_manada = "manada_5"
 
 [node name="Enemigo7" parent="enemigosmanada5" unique_id=59122669 instance=ExtResource("3_xf22r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.8334, 0.76, -97.03643)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.8334, 0.76, -94.10073)
 nombre_manada = "manada_5"
 
 [node name="Enemigo8" parent="enemigosmanada5" unique_id=241783773 instance=ExtResource("3_xf22r")]
@@ -357,3 +355,33 @@ debug_color = Color(0, 0.52156866, 0.60784316, 1)
 transform = Transform3D(6.5, 0, 0, 0, -2.84124e-07, -6.5, 0, 6.5, -2.84124e-07, 0, 0.07, 0)
 modulate = Color(0.13333334, 0.34901962, 0.3529412, 0.29803923)
 texture = ExtResource("20_pl2g1")
+
+[node name="Node3D2" parent="." unique_id=618368584 instance=ExtResource("21_pl2g1")]
+transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, 110.32458, 1.3972137, 23.716852)
+
+[node name="CajaMunicion2" parent="." unique_id=643252178 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 0, -104)
+
+[node name="CajaMunicion3" parent="." unique_id=1435711306 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 0, -107)
+
+[node name="CajaMunicion4" parent="." unique_id=587034508 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148, 0, -108)
+
+[node name="CajaMunicion5" parent="." unique_id=1516240474 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -87)
+
+[node name="CajaMunicion6" parent="." unique_id=1666996905 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -87)
+
+[node name="CajaMunicion7" parent="." unique_id=466130526 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 2, -37)
+
+[node name="CajaMunicion8" parent="." unique_id=1069957154 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 2, -58)
+
+[node name="CajaMunicion9" parent="." unique_id=34837601 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1, 24)
+
+[node name="CajaMunicion10" parent="." unique_id=1761758325 instance=ExtResource("5_r05mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 24)

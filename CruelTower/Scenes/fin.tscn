@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d2dj307ft1e2x"]
+
+[ext_resource type="Texture2D" uid="uid://cc6k7k33mj2ag" path="res://Recursos/winScreen.png" id="1_k83os"]
+[ext_resource type="Script" uid="uid://bo86xgabscc4n" path="res://fin.gd" id="2_n3hwx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ms6xa"]
+size = Vector3(7.54541, 10.048096, 4.0164795)
+
+[node name="Node3D" type="Node3D" unique_id=618368584]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2107851108]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("2_n3hwx")
+
+[node name="Sprite3D" type="Sprite3D" parent="StaticBody3D" unique_id=1348358604]
+texture = ExtResource("1_k83os")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=566871815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3322754, -0.025512695, 1.5082397)
+shape = SubResource("BoxShape3D_ms6xa")

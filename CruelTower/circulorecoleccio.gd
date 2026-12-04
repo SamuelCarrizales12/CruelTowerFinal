@@ -96,5 +96,3 @@ func _on_body_entered(body: Node3D) -> void:
 			_completado = true
 			_refrescar_hud(true, mensaje_completado)
 			emit_signal("objetivo_completado")
-			await get_tree().create_timer(segundos_tras_completar).timeout
-			_refrescar_hud(false)
